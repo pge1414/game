@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2443d6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nahost & USA – Lern-App</title>
+<meta name="claude:search" content="Eine Lern-App fürs Handy zum Nahostkonflikt und zur US-Weltpolitik für die Oberstufe. Man übt mit Quiz, Jahreszahlen-Schätzen, Zeitstrahl, Zuordnen, Karteikarten, Zahlen-Schätzen, antippbaren Karten und einer 60-Sekunden-Blitzrunde. Punkte, Level, Lernserie, Tagesziel, Abzeichen und ein Countdown zur Schulaufgabe motivieren. Ähnlich wie eine Vokabel- oder Quiz-App im Duolingo-Stil.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nahost Q13">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:Archivo;font-weight:800;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:900;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1020);--panel:light-dark(#eef1fb,#181d33);--line:light-dark(#d9def0,#2a3150);--ink:light-dark(#141824,#eef0f8);--mute:light-dark(#5b6275,#a3a9bf);--brand:light-dark(#2443d6,#7189ff);--brand-ink:#fff;--acc:#ff5a3c;--ok:light-dark(#11935a,#3ccf8e);--bad:light-dark(#d62f35,#ff6b6f);--okbg:light-dark(#e3f6ec,#123526);--badbg:light-dark(#fde7e8,#3a1619);--sea:light-dark(#d6e7f7,#14233d);--land:light-dark(#f2efe8,#262b40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.btn{display:block;width:100%;padding:14px 18px;border-radius:16px;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:17px;box-shadow:0 4px 0 color-mix(in srgb,var(--brand) 60%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--brand) 60%,#000)}
+.btn.ghost{background:var(--panel);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lvl{flex:none;width:54px;height:54px;border-radius:16px;background:var(--brand);color:#fff;display:grid;place-items:center;font:900 22px Archivo}
+.lvl small{display:block;font:600 10px Inter;opacity:.85;margin-top:-6px}
+.xpbar{flex:1}.xpbar b{font:800 18px Archivo}.xpbar span{color:var(--mute);font-size:13px}
+.bar{height:10px;border-radius:9px;background:var(--panel);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .6s}
+.gear{width:44px;flex:none;border-radius:12px;background:var(--panel);display:grid;place-items:center}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.chip{background:var(--panel);border-radius:16px;padding:10px;display:flex;align-items:center;gap:8px}
+.chip b{font:800 20px Archivo;display:block;line-height:1}.chip span{font-size:12px;color:var(--mute);line-height:1.2}
+.hero{background:var(--brand);color:#fff;border-radius:24px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero h1{font-size:30px;margin-bottom:6px}.hero p{margin:0 0 14px;opacity:.92}
+.hero .btn{background:#fff;color:#1a2a8f;box-shadow:0 4px 0 #0f1d6e}
+.hero svg.deco{position:absolute;right:-30px;top:-20px;opacity:.18;width:200px;height:200px}
+h2.sec{font-size:20px;margin:22px 0 10px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{background:var(--panel);border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
+.mode:active{border-color:var(--brand)}
+.mode svg{width:30px;height:30px;color:var(--brand)}.mode b{font:800 16px Archivo}.mode span{font-size:13px;color:var(--mute);line-height:1.3}
+.mode.wide{grid-column:1/-1;flex-direction:row;align-items:center}.mode.wide div{flex:1}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.f{padding:8px 14px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:600;min-height:40px;border:2px solid transparent}
+.f.on{background:var(--brand);color:#fff}
+.prog{display:grid;gap:10px}.prog div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}.prog .bar{grid-column:1/-1;margin:0}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.badge{background:var(--panel);border-radius:16px;padding:12px 8px;text-align:center;font-size:12px;line-height:1.25}
+.badge svg{width:34px;height:34px;display:block;margin:0 auto 6px;color:var(--acc)}.badge.off{opacity:.4;filter:grayscale(1)}.badge b{display:block;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<div class="wrap" id="app"><h1 style="font-size:32px;margin-top:30px">Nahost & USA</h1><p>Lern-App wird geladen …</p></div>
+
+<style>
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.x{width:44px;flex:none;border-radius:12px;background:var(--panel);font-size:22px}
+.shead .bar{flex:1;margin:0;height:14px}
+.combo{font:800 15px Archivo;color:var(--acc);min-width:44px;text-align:right}
+.qk{font-size:13px;font-weight:600;color:var(--brand);margin-bottom:6px}
+.q{font:800 23px/1.2 Archivo;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-weight:600;box-shadow:0 3px 0 var(--line)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt[disabled]{cursor:default}
+.fb{position:sticky;bottom:0;margin:18px -16px 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;animation:up .25s ease-out}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb h3{font-size:21px;margin-bottom:4px}.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}.fb p{margin:0 0 12px}
+.fb.ok .btn{background:var(--ok);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 60%,#000)}.fb.bad .btn{background:var(--bad);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 60%,#000)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pop .3s}.shake{animation:shake .3s}
+.xpfly{position:fixed;left:50%;top:40%;transform:translateX(-50%);font:900 34px Archivo;color:var(--acc);pointer-events:none;animation:fly 1s ease-out forwards;z-index:9}
+@keyframes fly{to{transform:translate(-50%,-90px);opacity:0}}
+.big{font:900 56px Archivo;text-align:center;color:var(--brand);margin:8px 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--brand)}
+.step{display:flex;gap:10px;justify-content:center;margin:6px 0 16px}.step button{width:64px;border-radius:14px;background:var(--panel);font:800 18px Archivo}
+.ord{display:grid;gap:10px}
+.ord button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-weight:600;box-shadow:0 3px 0 var(--line)}
+.ord i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font:800 15px Archivo;font-style:normal}
+.ord button.sel i{background:var(--brand);color:#fff}.ord button.ok{border-color:var(--ok);background:var(--okbg)}.ord button.bad{border-color:var(--bad);background:var(--badbg)}
+.ord small{display:block;font-weight:700;color:var(--mute)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match div{display:grid;gap:10px;align-content:start}
+.match button{padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;box-shadow:0 3px 0 var(--line);min-height:62px}
+.match .sel{border-color:var(--brand);background:var(--panel)}.match .done{border-color:var(--ok);background:var(--okbg);opacity:.6}
+.mapbox{border-radius:18px;overflow:hidden;background:var(--sea);border:2px solid var(--line)}
+.mapbox svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.mapbox path.r{fill:var(--land);stroke:light-dark(#8a8fa3,#56607f);stroke-width:.7;cursor:pointer;transition:fill .2s}
+.mapbox path.hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
+.mapbox path.r.ok{fill:var(--ok)}.mapbox path.r.bad{fill:var(--bad)}.mapbox path.r.show{fill:var(--ok)}
+.mapbox circle{fill:var(--brand);stroke:#fff;stroke-width:2;cursor:pointer}.mapbox circle.hit{fill:transparent;stroke:none}
+.mapbox circle.ok{fill:var(--ok)}.mapbox circle.bad{fill:var(--bad)}
+.mapbox text{font:600 9px Inter;fill:light-dark(#3b4257,#c9cde0);pointer-events:none}
+.card{perspective:1200px;height:300px;margin-bottom:16px}
+.card .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--panel);border:2px solid var(--line)}
+.card .fa.b{transform:rotateY(180deg);background:var(--brand);color:#fff;border-color:var(--brand)}
+.card .fa b{font:800 24px/1.2 Archivo}.card .fa small{opacity:.75;margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.timer{font:900 40px Archivo;text-align:center;color:var(--acc)}
+.res{text-align:center;padding-top:30px}.res h1{font-size:34px;margin-bottom:6px}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
+.stats3 div{background:var(--panel);border-radius:16px;padding:12px}.stats3 b{display:block;font:900 26px Archivo;color:var(--brand)}
+.sheet{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;z-index:10}
+.sheet>div{background:var(--bg);width:100%;max-width:560px;margin:0 auto;border-radius:24px 24px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.sheet label{display:block;font-weight:600;margin:14px 0 6px}
+.sheet input,.sheet select{width:100%;font:16px Inter;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+</style>
+
+<script>
+const CH = [
+  { k: "z", n: "Diaspora & Zionismus" },
+  { k: "n", n: "Nahost um 1900" },
+  { k: "s", n: "Staatsgründung" },
+  { k: "k", n: "Konflikt 1949–1993" },
+  { k: "f", n: "Friedensprozess" },
+  { k: "u", n: "USA nach 1990" },
+];
+
+// [Kapitel, Ereignis, Jahr]
+const YEARS = [
+  ["z", "Rechtliche Gleichstellung der Juden im Deutschen Reich", 1871],
+  ["z", "W. Marr verbreitet den Begriff „Antisemitismus“", 1879],
+  ["z", "Beginn der Pogrome im Zarenreich", 1881],
+  ["z", "Beginn der Ersten Alija", 1882],
+  ["z", "Leon Pinsker: „Autoemanzipation“", 1882],
+  ["z", "Beginn der Dreyfus-Affäre", 1894],
+  ["z", "Herzl veröffentlicht „Der Judenstaat“", 1896],
+  ["z", "Erster Zionistenkongress in Basel", 1897],
+  ["z", "Gründung des Jüdischen Nationalfonds", 1901],
+  ["z", "Pogrom von Kischinew", 1903],
+  ["z", "Britisches Uganda-Angebot", 1903],
+  ["n", "Gründung Tel Avivs", 1909],
+  ["n", "Erster Kibbuz Degania", 1910],
+  ["n", "Arabischer Kongress in Paris", 1913],
+  ["n", "Sykes-Picot-Abkommen", 1916],
+  ["n", "Arabischer Aufstand gegen die Osmanen", 1916],
+  ["n", "Balfour-Erklärung", 1917],
+  ["n", "Konferenz von San Remo", 1920],
+  ["n", "Völkerbundsmandat für Palästina", 1922],
+  ["n", "Massaker von Hebron", 1929],
+  ["n", "Beginn des Arabischen Aufstands im Mandat", 1936],
+  ["n", "Peel-Kommission schlägt Teilung vor", 1937],
+  ["n", "Britisches Weißbuch begrenzt Einwanderung", 1939],
+  ["s", "Anschlag auf das King-David-Hotel", 1946],
+  ["s", "Flüchtlingsschiff „Exodus“", 1947],
+  ["s", "UN-Teilungsplan (Resolution 181)", 1947],
+  ["s", "Proklamation des Staates Israel", 1948],
+  ["s", "UN-Resolution 194 zu den Flüchtlingen", 1948],
+  ["s", "Waffenstillstand – „Grüne Linie“", 1949],
+  ["s", "Gründung der UNRWA", 1949],
+  ["s", "Jordanien annektiert das Westjordanland", 1950],
+  ["s", "Israelisches Rückkehrgesetz", 1950],
+  ["k", "Nasser verstaatlicht den Suezkanal", 1956],
+  ["k", "Gründung der PLO", 1964],
+  ["k", "Sechstagekrieg", 1967],
+  ["k", "Khartum: „Drei Nein“", 1967],
+  ["k", "UN-Resolution 242", 1967],
+  ["k", "Arafat wird PLO-Vorsitzender", 1969],
+  ["k", "„Schwarzer September“ in Jordanien", 1970],
+  ["k", "Olympia-Attentat in München", 1972],
+  ["k", "Jom-Kippur-Krieg", 1973],
+  ["k", "Camp-David-Abkommen", 1978],
+  ["k", "Friedensvertrag Israel–Ägypten", 1979],
+  ["k", "Israel annektiert die Golanhöhen", 1981],
+  ["k", "Libanonkrieg – PLO muss nach Tunis", 1982],
+  ["k", "Beginn der Ersten Intifada", 1987],
+  ["k", "Gründung der Hamas", 1987],
+  ["k", "Madrider Nahost-Konferenz", 1991],
+  ["f", "Oslo I – Prinzipienerklärung", 1993],
+  ["f", "Friedensvertrag Israel–Jordanien", 1994],
+  ["f", "Friedensnobelpreis für Rabin, Peres, Arafat", 1994],
+  ["f", "Oslo II – Zonen A, B, C", 1995],
+  ["f", "Ermordung Jitzchak Rabins", 1995],
+  ["f", "Gipfel von Camp David (Clinton, Barak, Arafat)", 2000],
+  ["f", "Beginn der Zweiten Intifada", 2000],
+  ["f", "Roadmap des Nahost-Quartetts", 2003],
+  ["f", "Tod Jassir Arafats", 2004],
+  ["f", "Israels Abzug aus dem Gazastreifen", 2005],
+  ["f", "Hamas übernimmt die Macht in Gaza", 2007],
+  ["f", "Annapolis-Konferenz", 2007],
+  ["f", "Abraham-Abkommen", 2020],
+  ["f", "Hamas-Überfall auf Israel (7. Oktober)", 2023],
+  ["f", "Frankreich und Großbritannien erkennen Palästina an", 2025],
+  ["f", "Waffenruhe in Gaza nach dem 20-Punkte-Plan", 2025],
+  ["f", "Board of Peace gegründet", 2026],
+  ["u", "Truman-Doktrin (Containment)", 1947],
+  ["u", "Gründung der NATO", 1949],
+  ["u", "Eisenhower-Doktrin", 1957],
+  ["u", "Carter-Doktrin zum Persischen Golf", 1980],
+  ["u", "Golfkrieg zur Befreiung Kuwaits", 1991],
+  ["u", "Auflösung der Sowjetunion", 1991],
+  ["u", "Dayton-Abkommen für Bosnien", 1995],
+  ["u", "Kosovo-Krieg der NATO", 1999],
+  ["u", "Terroranschläge vom 11. September", 2001],
+  ["u", "Beginn des Afghanistan-Kriegs", 2001],
+  ["u", "Irakkrieg ohne UN-Mandat", 2003],
+  ["u", "Obamas Rede in Kairo", 2009],
+  ["u", "Tötung Osama bin Ladens", 2011],
+  ["u", "Iran-Atomabkommen", 2015],
+  ["u", "US-Botschaft zieht nach Jerusalem", 2018],
+  ["u", "Abzug der USA aus Afghanistan", 2021],
+  ["u", "US-Angriffe auf iranische Atomanlagen", 2025],
+  ["u", "Krieg der USA und Israels gegen Iran", 2026],
+];
+
+// [Kapitel, Frage, richtige Antwort, [falsche], Erklärung]
+const MC = [
+  ["z", "Was bedeutet „Diaspora“?", "Leben als zerstreute Minderheit außerhalb des Ursprungslandes", ["Rückkehr nach Zion", "Jüdische Selbstverwaltung in Palästina", "Eine religiöse Reformbewegung"], "Griech. „Zerstreuung“: Seit der Antike lebten die meisten Juden als Minderheit in vielen Ländern."],
+  ["z", "Was meint der hebräische Begriff „Galut“?", "Exil", ["Einwanderung", "Landkauf", "Gemeinde"], "Galut betont Verbannung und Sehnsucht nach Rückkehr – stärker als „Diaspora“."],
+  ["z", "Wer schrieb „Der Judenstaat“ (1896)?", "Theodor Herzl", ["Leon Pinsker", "Achad Ha'am", "David Ben-Gurion"], "Der Wiener Journalist Herzl gilt als Begründer des politischen Zionismus."],
+  ["z", "Welches Ereignis wurde für Herzl zum Schlüsselerlebnis?", "Die Dreyfus-Affäre in Frankreich", ["Das Pogrom von Kischinew", "Die Balfour-Erklärung", "Der Berliner Kongress"], "Selbst im liberalen Frankreich wurde ein jüdischer Offizier zu Unrecht verurteilt – Herzl zweifelte an der Assimilation."],
+  ["z", "Was forderte das Basler Programm 1897?", "Eine öffentlich-rechtlich gesicherte Heimstätte in Palästina", ["Einen jüdischen Staat in Ostafrika", "Volle Gleichberechtigung in Europa", "Einen gemeinsamen Staat mit den Arabern"], "Ziel des Ersten Zionistenkongresses in Basel."],
+  ["z", "Worin unterscheidet sich moderner Antisemitismus vom Antijudaismus?", "Er ist rassistisch statt religiös begründet", ["Er richtet sich nur gegen Zionisten", "Er entstand im Mittelalter", "Er erlaubt die Taufe als Ausweg"], "Ab ca. 1870: Juden galten als „Rasse“ – Taufe oder Assimilation boten keinen Ausweg mehr."],
+  ["z", "Welche Strömung setzte auf Diplomatie und Garantien der Großmächte?", "Politischer Zionismus", ["Praktischer Zionismus", "Kultureller Zionismus", "Religiöser Zionismus"], "Herzl wollte eine völkerrechtlich gesicherte „Charter“."],
+  ["z", "Wer vertrat den kulturellen Zionismus?", "Achad Ha'am", ["Wladimir Jabotinsky", "Theodor Herzl", "Leon Pinsker"], "Palästina als geistig-kulturelles Zentrum des Judentums."],
+  ["z", "Wer begründete den revisionistischen Zionismus („eiserne Mauer“)?", "Wladimir Jabotinsky", ["David Ben-Gurion", "Theodor Herzl", "Chaim Weizmann"], "Staat beiderseits des Jordans, militärische Stärke – später Wurzel des Likud."],
+  ["z", "Was ist ein Kibbuz?", "Eine sozialistische Kollektivsiedlung", ["Ein jüdisches Gebetshaus", "Eine britische Militärbasis", "Ein jüdisches Gericht"], "Erster Kibbuz: Degania (1910) – typisch für den Arbeiterzionismus."],
+  ["z", "Warum lehnten viele orthodoxe Juden den Zionismus ab?", "Ein jüdischer Staat dürfe erst mit dem Messias kommen", ["Sie unterstützten die Osmanen", "Sie wollten nur nach Amerika auswandern", "Sie lehnten jede Religion ab"], "Für sie war Rückkehr ein Werk Gottes, kein politisches Projekt."],
+  ["z", "Was war der Uganda-Plan (1903)?", "Ein britisches Angebot eines Siedlungsgebiets in Ostafrika", ["Ein Teilungsplan für Palästina", "Ein arabischer Gegenvorschlag", "Ein Kibbuz-Programm"], "Die Mehrheit der Zionisten lehnte 1905 ab – Fixierung auf Palästina."],
+  ["z", "Wen bezeichnet man als „Aschkenasim“?", "Juden aus Mittel- und Osteuropa", ["Juden aus Spanien und dem Mittelmeerraum", "Die alteingesessenen Juden Palästinas", "Zionistische Pioniere"], "Die Sephardim stammen dagegen aus Spanien/dem Mittelmeerraum."],
+  ["n", "Zu welchem Reich gehörte Palästina um 1900?", "Osmanisches Reich", ["Britisches Empire", "Ägypten", "Persien"], "Seit 1517 osmanisch; keine eigene Provinz."],
+  ["n", "Was versprach die Hussein-McMahon-Korrespondenz (1915/16)?", "Arabische Unabhängigkeit für einen Aufstand gegen die Osmanen", ["Eine jüdische Heimstätte", "Die Aufteilung zwischen GB und Frankreich", "Ein Völkerbundsmandat"], "Die Grenzen blieben unklar formuliert – Streit bis heute."],
+  ["n", "Was regelte das Sykes-Picot-Abkommen (1916)?", "Die geheime Aufteilung des Nahen Ostens zwischen GB und Frankreich", ["Die arabische Unabhängigkeit", "Die Gründung Israels", "Einwanderungsquoten"], "Palästina sollte international verwaltet werden."],
+  ["n", "An wen war die Balfour-Erklärung adressiert?", "Lord Rothschild", ["Theodor Herzl", "Scherif Hussein", "David Ben-Gurion"], "Brief des britischen Außenministers vom 2.11.1917."],
+  ["n", "Was sagte die Balfour-Erklärung zu?", "Wohlwollen für eine nationale Heimstätte für das jüdische Volk", ["Einen jüdischen Staat in ganz Palästina", "Die Abtrennung Transjordaniens", "Ein Ende der Einwanderung"], "Ohne die Rechte der nichtjüdischen Gemeinschaften zu beeinträchtigen."],
+  ["n", "Warum gilt Palästina als „zweimal versprochenes Land“?", "GB machte Arabern und Zionisten widersprüchliche Zusagen", ["Es wurde zweimal geteilt", "Völkerbund und UN vergaben es", "Es gehörte zweimal den Osmanen"], "Hussein-McMahon vs. Balfour-Erklärung."],
+  ["n", "Welches Gebiet wurde 1921/22 vom Mandat Palästina abgetrennt?", "Transjordanien", ["Sinai", "Libanon", "Gazastreifen"], "Daraus wurde das heutige Jordanien."],
+  ["n", "Was legte das britische Weißbuch 1939 fest?", "Begrenzung der jüdischen Einwanderung auf 75 000 in fünf Jahren", ["Die Teilung Palästinas", "Die Unabhängigkeit Israels", "Die Anerkennung der PLO"], "Fatal für Juden auf der Flucht vor dem NS-Regime."],
+  ["n", "Wie hieß die jüdische Untergrundarmee im Mandat?", "Hagana", ["Fatah", "Hisbollah", "Histadrut"], "Histadrut war die Gewerkschaft."],
+  ["n", "Was bedeutet „Jischuw“?", "Die jüdische Gemeinschaft in Palästina vor 1948", ["Ein Kibbuz", "Ein Gesetzbuch", "Die Zionistische Weltorganisation"], "Ein „Staat im Werden“ mit eigenen Institutionen."],
+  ["n", "Was empfahl die Peel-Kommission 1937?", "Erstmals eine Teilung Palästinas", ["Den Rückzug Großbritanniens", "Einen arabischen Gesamtstaat", "Freie Einwanderung"], "Reaktion auf den Arabischen Aufstand 1936–39."],
+  ["n", "Wogegen richtete sich der arabische Nationalismus um 1900 zunächst?", "Gegen die Türkisierungspolitik der Jungtürken", ["Gegen die USA", "Gegen den Völkerbund", "Gegen Frankreichs Mandat in Ägypten"], "Kulturelle „Nahda“, Arabischer Kongress Paris 1913."],
+  ["s", "Welchen Anteil sah der UN-Teilungsplan für den jüdischen Staat vor?", "ca. 56 %", ["ca. 78 %", "ca. 43 %", "ca. 30 %"], "Der arabische Staat sollte ca. 43 % erhalten, Jerusalem international verwaltet werden."],
+  ["s", "Welchen Status sollte Jerusalem nach Resolution 181 bekommen?", "Internationale Verwaltung (corpus separatum)", ["Hauptstadt Israels", "Hauptstadt des arabischen Staates", "Teilung in Ost und West"], "Tatsächlich wurde die Stadt 1949 geteilt."],
+  ["s", "Wer verkündete am 14. Mai 1948 den Staat Israel?", "David Ben-Gurion", ["Chaim Weizmann", "Golda Meir", "Menachem Begin"], "In Tel Aviv – Ben-Gurion wurde erster Premierminister."],
+  ["s", "Was bedeutet „Nakba“?", "„Katastrophe“ – Flucht und Vertreibung der Palästinenser 1948/49", ["Ein Volksaufstand", "Der Sechstagekrieg", "Die PLO-Charta"], "Ca. 700 000–750 000 Menschen verloren ihre Heimat."],
+  ["s", "Wer verwaltete den Gazastreifen 1949–1967?", "Ägypten", ["Jordanien", "Israel", "Großbritannien"], "Das Westjordanland kam an Jordanien."],
+  ["s", "Welche Großmächte erkannten Israel 1948 sofort an?", "USA und UdSSR", ["Nur Großbritannien", "Frankreich und Ägypten", "Keine Großmacht"], "Beide aus eigenen Interessen – die UdSSR auch, um GB zu schwächen."],
+  ["s", "Was ist die „Grüne Linie“?", "Die Waffenstillstandslinie von 1949", ["Die Grenze des Teilungsplans", "Die Sperranlage im Westjordanland", "Die Grenze von Oslo II"], "Bis 1967 faktische Grenze Israels."],
+  ["s", "Welches UN-Hilfswerk versorgt palästinensische Flüchtlinge?", "UNRWA", ["UNESCO", "UNICEF", "UNEF"], "Gegründet 1949. UNEF waren die UN-Truppen im Sinai."],
+  ["s", "Warum lehnte die arabische Seite den Teilungsplan ab?", "Die arabische Mehrheit sollte weniger als die Hälfte des Landes bekommen", ["Jerusalem sollte arabisch werden", "Die USA waren dagegen", "Er sah keinen jüdischen Staat vor"], "Rund zwei Drittel der Bevölkerung waren Araber; Juden besaßen nur ca. 6–7 % des Bodens."],
+  ["s", "Welcher Krieg folgte direkt auf die Staatsgründung?", "Der erste arabisch-israelische Krieg 1948/49", ["Die Suezkrise", "Der Sechstagekrieg", "Der Jom-Kippur-Krieg"], "Ägypten, Transjordanien, Syrien, Libanon und Irak griffen an."],
+  ["k", "Warum griffen GB, Frankreich und Israel 1956 Ägypten an?", "Nasser hatte den Suezkanal verstaatlicht", ["Ägypten hatte Israel angegriffen", "Wegen der PLO-Gründung", "Um den Sinai zu annektieren"], "Die Suezkrise endete mit einem politischen Sieg Nassers."],
+  ["k", "Wer erzwang den Rückzug nach der Suezkrise?", "USA und UdSSR", ["Die Arabische Liga", "Frankreich", "Die NATO"], "Zeichen: Die Supermächte bestimmen jetzt im Nahen Osten."],
+  ["k", "Was löste den Sechstagekrieg aus?", "Abzug der UN-Truppen, Sperrung der Straße von Tiran – Israel griff präventiv an", ["Ein PLO-Anschlag in Tel Aviv", "Der Tod Nassers", "Der Bau israelischer Siedlungen"], "5.–10. Juni 1967."],
+  ["k", "Welches Gebiet eroberte Israel 1967 NICHT?", "Südlibanon", ["Sinai", "Golanhöhen", "Westjordanland"], "Erobert: Sinai, Gaza, Westjordanland mit Ostjerusalem, Golan."],
+  ["k", "Was ist der Kern der UN-Resolution 242?", "„Land für Frieden“: Rückzug gegen Anerkennung", ["Gründung eines Palästinenserstaats", "Internationalisierung Jerusalems", "Rückkehrrecht der Flüchtlinge"], "Grundlage fast aller späteren Friedensbemühungen."],
+  ["k", "Was beschloss die Arabische Liga 1967 in Khartum?", "Kein Frieden, keine Anerkennung, keine Verhandlungen mit Israel", ["Die Anerkennung Israels", "Die Gründung der PLO", "Ein Ölembargo gegen Europa"], "Die „Drei Nein“."],
+  ["k", "Wer vermittelte das Camp-David-Abkommen 1978?", "Jimmy Carter", ["Ronald Reagan", "Henry Kissinger", "Bill Clinton"], "Zwischen Sadat und Begin."],
+  ["k", "Was bekam Ägypten durch den Frieden von 1979 zurück?", "Den Sinai", ["Den Gazastreifen", "Die Golanhöhen", "Ostjerusalem"], "Bis 1982 vollständig – erstes Beispiel für „Land für Frieden“."],
+  ["k", "Was bedeutet „Intifada“?", "„Abschütteln“ – Aufstand gegen die Besatzung", ["Heiliger Krieg", "Waffenstillstand", "Rückkehr"], "Erste Intifada 1987–1993, Zweite 2000–2005."],
+  ["k", "Wohin musste die PLO nach dem Libanonkrieg 1982?", "Tunis", ["Kairo", "Amman", "Damaskus"], "Vorher war sie 1970 aus Jordanien in den Libanon gegangen."],
+  ["k", "Welche Idee vertrat Nasser vor allem?", "Panarabismus", ["Zionismus", "Islamismus", "Kommunismus"], "Einheit der arabischen Welt unter ägyptischer Führung."],
+  ["k", "Welche Folge hatte der Sechstagekrieg NICHT?", "Die Gründung eines Palästinenserstaats", ["Beginn des Siedlungsbaus", "Besatzung von über einer Million Palästinensern", "Enges Bündnis USA–Israel"], "Ein Staat Palästina entstand nicht."],
+  ["k", "Welche Bewegung entstand 1987 mit der Ersten Intifada?", "Hamas", ["Fatah", "Hisbollah", "PLO"], "Islamistisch, lehnte Israel und später Oslo ab."],
+  ["f", "Wo fanden die geheimen Vorverhandlungen zu Oslo statt?", "In Norwegen", ["In Schweden", "In den USA", "In Ägypten"], "Norwegen als neutraler Vermittler."],
+  ["f", "Wer gab sich am 13.9.1993 vor dem Weißen Haus die Hand?", "Rabin und Arafat", ["Begin und Sadat", "Barak und Arafat", "Netanjahu und Abbas"], "Unter den Augen von Bill Clinton."],
+  ["f", "Was war der erste Schritt des Oslo-Prozesses?", "Gegenseitige Anerkennung von Israel und PLO", ["Gründung eines Palästinenserstaats", "Teilung Jerusalems", "Rückkehr der Flüchtlinge"], "Briefwechsel vom 9./10. September 1993."],
+  ["f", "Wie lange sollte die Interimsphase nach Oslo dauern?", "5 Jahre", ["1 Jahr", "10 Jahre", "unbefristet"], "Endstatusverhandlungen sollten spätestens im 3. Jahr beginnen."],
+  ["f", "Wer kontrolliert in Zone C Verwaltung und Sicherheit?", "Israel", ["Die Palästinensische Autonomiebehörde", "Israel und PA gemeinsam", "Jordanien"], "Zone C umfasst rund 60 % des Westjordanlands."],
+  ["f", "Wer ermordete Jitzchak Rabin 1995?", "Ein jüdischer Extremist", ["Ein Hamas-Kämpfer", "Ein ägyptischer Soldat", "Ein PLO-Mitglied"], "Jigal Amir – ein typischer „Spoiler“ des Friedensprozesses."],
+  ["f", "Woran scheiterte Camp David 2000 vor allem?", "An Jerusalem und der Flüchtlingsfrage", ["An Wasserrechten", "An den Golanhöhen", "Am Sinai"], "Danach begann die Zweite Intifada."],
+  ["f", "Wer legte die Roadmap 2003 vor?", "Das Nahost-Quartett: USA, EU, UN, Russland", ["Die Arabische Liga", "Norwegen", "Israel allein"], "Veröffentlicht am 30.4.2003."],
+  ["f", "Was ist das Besondere an der Roadmap?", "Sie ist leistungsbasiert: Pflichten beider Seiten mit Kontrolle", ["Sie beruhte auf Geheimverhandlungen", "Sie setzte auf einseitige Schritte", "Sie nannte kein Ziel"], "Drei Phasen, Ziel: zwei Staaten."],
+  ["f", "Was verlangte Phase I der Roadmap unter anderem?", "Gewaltende, Reform der PA und Siedlungsstopp", ["Ein Endstatusabkommen", "Einen Staat mit vorläufigen Grenzen", "Die Rückkehr aller Flüchtlinge"], "Phase II: Staat mit vorläufigen Grenzen; Phase III: Endstatus."],
+  ["f", "Was ist ein „Spoiler“ im Friedensprozess?", "Ein radikaler Gegner, der den Prozess durch Gewalt zerstört", ["Ein neutraler Vermittler", "Eine Garantiemacht", "Eine Wirtschaftssanktion"], "Z. B. Hamas-Anschläge oder der Mord an Rabin."],
+  ["f", "Welche Staaten schlossen 2020 die Abraham-Abkommen mit Israel?", "VAE, Bahrain, Marokko, Sudan", ["Ägypten und Jordanien", "Saudi-Arabien und Iran", "Syrien und Libanon"], "Normalisierung – an den Palästinensern vorbei."],
+  ["f", "Was ist die Zwei-Staaten-Lösung?", "Israel und ein Staat Palästina nebeneinander", ["Ein gemeinsamer Staat", "Die Teilung allein Jerusalems", "Die Rückgabe Gazas an Ägypten"], "Ziel der Roadmap und vieler UN-Resolutionen."],
+  ["f", "Wer soll laut Trumps 20-Punkte-Plan den Übergang in Gaza überwachen?", "Das Board of Peace unter Trumps Vorsitz", ["Das Nahost-Quartett", "Die Arabische Liga", "Die NATO"], "Unterstützt von UN-Resolution 2803; dazu ein Technokraten-Komitee."],
+  ["f", "Welche Endstatusfrage betrifft heilige Stätten von Juden und Muslimen?", "Jerusalem", ["Wasser", "Grenzen", "Sicherheit"], "Tempelberg/Al-Aqsa in der Altstadt."],
+  ["f", "Warum gilt Oslo als „Durchbruch im Grundsatz, aber nicht im Ergebnis“?", "Erstmals Anerkennung, aber die Kernfragen wurden vertagt", ["Es brachte einen Staat, aber keinen Frieden", "Es wurde nie unterzeichnet", "Die USA lehnten es ab"], "Die Etappenlogik machte den Prozess anfällig für Gegner."],
+  ["f", "Was löste 2000 die Zweite Intifada mit aus?", "Ariel Scharons Besuch auf dem Tempelberg", ["Der Tod Arafats", "Der Gaza-Abzug", "Die Roadmap"], "Nach dem Scheitern von Camp David."],
+  ["u", "Was meint „Containment“?", "Eindämmung des Kommunismus", ["Rückzug der USA aus der Welt", "Freihandel", "Abrüstung"], "Truman-Doktrin 1947."],
+  ["u", "Wie nannte Bush sen. seine Vision nach dem Kalten Krieg?", "„Neue Weltordnung“", ["„America First“", "„Achse des Bösen“", "„Pivot to Asia“"], "Zusammenarbeit, Herrschaft des Rechts, gestärkte UNO."],
+  ["u", "Was unterschied den Golfkrieg 1991 vom Irakkrieg 2003?", "1991 gab es ein UN-Mandat, 2003 nicht", ["2003 war die Koalition größer", "1991 kämpften die USA allein", "Beide hatten kein UN-Mandat"], "2003: „Koalition der Willigen“."],
+  ["u", "Was besagte die Bush-Doktrin?", "Präventivkriege gegen „Schurkenstaaten“, notfalls im Alleingang", ["Eindämmung der UdSSR", "Rückzug aus dem Nahen Osten", "Einsätze nur mit UN-Mandat"], "Höhepunkt des Unilateralismus."],
+  ["u", "Welche Begründung für den Irakkrieg 2003 erwies sich als falsch?", "Massenvernichtungswaffen", ["Saddam Hussein war ein Diktator", "Der Irak verfügte über Öl", "Der Überfall auf Kuwait 1990"], "Folge: großer Glaubwürdigkeitsverlust der USA."],
+  ["u", "Was bedeutet „Unilateralismus“?", "Handeln im Alleingang", ["Handeln mit Partnern", "Neutralität", "Rückzug aus der Weltpolitik"], "Gegenteil: Multilateralismus."],
+  ["u", "Welches Motto prägte Trumps Außenpolitik?", "„America First“", ["„Yes we can“", "„Neue Weltordnung“", "„America is back“"], "Skepsis gegenüber Bündnissen und Abkommen."],
+  ["u", "Welche Außenpolitik verbindet man mit Obama?", "Multilateralismus und Rückzug aus Kriegen", ["Präventivkriege", "„America First“", "Containment"], "Abzug aus dem Irak 2011, Iran-Abkommen 2015."],
+  ["u", "Was ist der „unipolare Moment“?", "Die USA als einzige Supermacht nach 1991", ["Die bipolare Ordnung", "Der Aufstieg Chinas", "Das Ende der NATO"], "Nach dem Zerfall der Sowjetunion."],
+  ["u", "Welcher Präsident zog die US-Truppen 2021 aus Afghanistan ab?", "Joe Biden", ["Donald Trump", "Barack Obama", "George W. Bush"], "Der Abzug verlief chaotisch."],
+  ["u", "Wo zeigte sich in den 1990ern das Versagen der Weltgemeinschaft?", "Beim Völkermord in Ruanda 1994", ["Im Golfkrieg 1991", "Beim Dayton-Abkommen 1995", "In Afghanistan 2001"], "Die USA griffen nicht ein."],
+  ["u", "Welche Rolle spielen die USA im Nahen Osten seit 1967 durchgehend?", "Schutzmacht Israels und Vermittler", ["Neutraler Beobachter", "Verbündeter Syriens", "Gegner aller arabischen Staaten"], "Camp David, Oslo, Roadmap, 20-Punkte-Plan."],
+];
+
+// [Kapitel, links, rechts]
+const PAIRS = [
+  ["z", "Theodor Herzl", "„Der Judenstaat“"], ["z", "Leon Pinsker", "„Autoemanzipation“"], ["z", "Achad Ha'am", "Kultureller Zionismus"],
+  ["z", "Wladimir Jabotinsky", "Revisionistischer Zionismus"], ["z", "Alfred Dreyfus", "Unschuldig verurteilter Offizier"], ["z", "Wilhelm Marr", "Begriff „Antisemitismus“"],
+  ["n", "Scherif Hussein", "Herrscher von Mekka"], ["n", "Arthur Balfour", "Britischer Außenminister"], ["n", "Hagana", "Jüdische Untergrundarmee"],
+  ["n", "Histadrut", "Jüdische Gewerkschaft"], ["n", "Alija", "Einwanderung nach Palästina"], ["n", "Sykes-Picot", "Geheime Aufteilung GB–Frankreich"],
+  ["s", "Resolution 181", "UN-Teilungsplan"], ["s", "Resolution 194", "Rückkehr oder Entschädigung"], ["s", "UNRWA", "Flüchtlingshilfswerk"],
+  ["s", "Nakba", "„Katastrophe“ 1948/49"], ["s", "David Ben-Gurion", "Erster Premierminister"], ["s", "UNSCOP", "UN-Sonderkommission 1947"],
+  ["k", "Gamal Abdel Nasser", "Panarabismus, Suezkanal"], ["k", "Jassir Arafat", "Fatah und PLO"], ["k", "Anwar as-Sadat", "Frieden mit Israel 1979"],
+  ["k", "Menachem Begin", "Israels Premier in Camp David"], ["k", "Resolution 242", "Land für Frieden"], ["k", "Jimmy Carter", "Vermittler 1978"],
+  ["f", "Jitzchak Rabin", "Oslo, 1995 ermordet"], ["f", "Mahmud Abbas", "Arafats Nachfolger"], ["f", "Ariel Scharon", "Gaza-Abzug 2005"],
+  ["f", "Ehud Barak", "Camp David 2000"], ["f", "Nahost-Quartett", "USA, EU, UN, Russland"], ["f", "PA", "Palästinensische Autonomiebehörde"],
+  ["u", "Harry S. Truman", "Containment"], ["u", "George Bush sen.", "„Neue Weltordnung“"], ["u", "Bill Clinton", "Dayton und Oslo"],
+  ["u", "George W. Bush", "„War on Terror“"], ["u", "Barack Obama", "Iran-Atomabkommen"], ["u", "Donald Trump", "„America First“"], ["u", "Joe Biden", "Ukraine-Hilfe"],
+];
+
+// [Kapitel, Frage, Wert, min, max, Einheit, Erklärung]
+const NUMS = [
+  ["s", "Welchen Anteil (in %) des Mandatsgebiets sah der UN-Teilungsplan für den jüdischen Staat vor?", 56, 0, 100, "%", "Der arabische Staat sollte ca. 43 % erhalten."],
+  ["s", "Welchen Anteil (in %) des Mandatsgebiets kontrollierte Israel nach dem Krieg 1949?", 78, 0, 100, "%", "Westjordanland ca. 21 %, Gaza ca. 1,3 %."],
+  ["s", "Wie viele Palästinenser flohen 1948/49 oder wurden vertrieben (in Tausend)?", 725, 0, 2000, "Tsd.", "Ca. 700 000–750 000 Menschen."],
+  ["s", "Wie viele europäische Juden wurden im Holocaust ermordet (in Millionen)?", 6, 0, 15, "Mio.", "Ca. 6 Millionen."],
+  ["s", "Wie viele Staaten stimmten in der UN für den Teilungsplan?", 33, 0, 60, "", "33 Ja, 13 Nein, 10 Enthaltungen."],
+  ["s", "Welchen Anteil der Bevölkerung stellten 1947 Araber im Mandatsgebiet (in %)?", 67, 0, 100, "%", "Rund zwei Drittel."],
+  ["z", "Wie viele Einwanderer kamen mit der Ersten Alija (in Tausend)?", 25, 0, 200, "Tsd.", "Ca. 25 000, v. a. aus Russland."],
+  ["z", "Wie viele Delegierte kamen 1897 zum Basler Kongress (ungefähr)?", 200, 0, 1000, "", "Rund 200 Delegierte."],
+  ["n", "Wie viele jüdische Einwanderer erlaubte das Weißbuch 1939 in fünf Jahren (in Tausend)?", 75, 0, 300, "Tsd.", "75 000."],
+  ["k", "Wie viele Tage dauerte der Krieg von 1967?", 6, 1, 30, "Tage", "Vom 5. bis 10. Juni 1967."],
+  ["f", "Welchen Anteil (in %) des Westjordanlands umfasst Zone C?", 60, 0, 100, "%", "Zone A ca. 18 %, Zone B ca. 22 %."],
+  ["f", "Wie viele Jahre sollte die Interimsphase nach Oslo dauern?", 5, 1, 20, "Jahre", "Fünf Jahre Übergang."],
+  ["f", "Wie viele Phasen hatte die Roadmap?", 3, 1, 10, "", "Phase I–III."],
+  ["f", "Wie viele Menschen tötete die Hamas am 7. Oktober 2023 in Israel (ungefähr)?", 1200, 0, 5000, "", "Ca. 1 200 Tote, rund 250 Geiseln."],
+  ["f", "Wie viele Punkte hat Trumps Gaza-Plan?", 20, 1, 50, "", "Der 20-Punkte-Plan von 2025."],
+  ["u", "Wie viele Menschen starben bei den Anschlägen vom 11. September 2001 (ungefähr)?", 3000, 0, 10000, "", "Rund 3 000 Tote."],
+];
+
+// [Karte, Kapitel, Frage, Ziel-IDs, Erklärung]
+const MAPQ = [
+  ["A", "k", "Tippe auf das Gebiet, das Israel 1967 von Jordanien eroberte.", ["westjordanland"], "Das Westjordanland mit Ostjerusalem."],
+  ["A", "k", "Tippe auf das Gebiet, das Israel 1967 von Syrien eroberte.", ["golan"], "Die Golanhöhen, 1981 annektiert."],
+  ["A", "k", "Welches Gebiet gab Israel nach dem Frieden von 1979 an Ägypten zurück?", ["sinai"], "Der Sinai, vollständig bis 1982."],
+  ["A", "s", "Tippe auf das Gebiet, das 1949–1967 von Ägypten verwaltet wurde.", ["gaza"], "Der Gazastreifen."],
+  ["A", "f", "Welches Gebiet räumte Israel 2005 einseitig?", ["gaza"], "Abzug aus dem Gazastreifen unter Scharon."],
+  ["A", "f", "In welchem Gebiet gibt es die Oslo-Zonen A, B und C?", ["westjordanland"], "Oslo II (1995)."],
+  ["A", "f", "Welches Gebiet beherrscht die Hamas seit 2007?", ["gaza"], "Seitdem sind die Palästinenser gespalten."],
+  ["A", "k", "In welches Land ging die PLO nach dem „Schwarzen September“ 1970?", ["libanon"], "Von dort musste sie 1982 nach Tunis."],
+  ["A", "f", "Welcher Staat schloss 1994 Frieden mit Israel?", ["jordanien"], "Nach Ägypten der zweite arabische Staat."],
+  ["A", "k", "Welcher Staat verstaatlichte 1956 den Suezkanal?", ["aegypten", "sinai"], "Ägypten unter Nasser."],
+  ["A", "s", "Tippe auf Jerusalem.", ["jerusalem"], "1949–1967 geteilt, Ostteil seit 1967 israelisch kontrolliert."],
+  ["A", "s", "Wo wurde am 14. Mai 1948 der Staat Israel ausgerufen?", ["telaviv"], "In Tel Aviv, gegründet 1909."],
+  ["A", "n", "Wo kam es 1929 zu einem Massaker an Juden (und 1994 an Muslimen)?", ["hebron"], "Hebron im Westjordanland."],
+  ["A", "f", "Wo hat die Palästinensische Autonomiebehörde ihren Sitz?", ["ramallah"], "Ramallah im Westjordanland."],
+  ["A", "k", "Welches Land griff 1973 zusammen mit Ägypten an und verlor den Golan?", ["syrien"], "Syrien im Jom-Kippur-Krieg."],
+  ["A", "n", "Welcher heutige Staat entstand aus dem abgetrennten Transjordanien?", ["jordanien"], "Abtrennung 1921/22."],
+  ["B", "u", "Welches Land befreite die US-Koalition 1991?", ["kuwait"], "Golfkrieg nach dem irakischen Überfall."],
+  ["B", "u", "Welches Land griffen die USA 2003 ohne UN-Mandat an?", ["irak"], "Begründung: angebliche Massenvernichtungswaffen."],
+  ["B", "u", "Wo begann nach dem 11. September 2001 der erste Krieg gegen den Terror?", ["afghanistan"], "Sturz der Taliban."],
+  ["B", "u", "Mit welchem Land schlossen die USA 2015 ein Atomabkommen?", ["iran"], "Trump stieg 2018 aus."],
+  ["B", "f", "Welcher Golfstaat unterzeichnete 2020 ein Abraham-Abkommen?", ["vae", "bahrain"], "VAE und Bahrain (dazu Marokko, Sudan)."],
+  ["B", "u", "Welches ölreiche Königreich ist ein enger Partner der USA am Golf?", ["saudi"], "Carter-Doktrin 1980."],
+  ["B", "f", "Welcher Golfstaat vermittelte 2025 zwischen Israel und Hamas?", ["katar"], "Zusammen mit Ägypten und der Türkei."],
+  ["B", "k", "Welcher arabische Staat schloss als erster Frieden mit Israel?", ["aegypten"], "1979 nach Camp David."],
+  ["B", "n", "Welcher Staat ging aus dem Kern des Osmanischen Reichs hervor?", ["tuerkei"], "Die Türkei (1923)."],
+  ["B", "n", "Welches Land kam nach Sykes-Picot unter französisches Mandat (neben dem Libanon)?", ["syrien", "libanon"], "Syrien und Libanon wurden französisch."],
+  ["B", "u", "Aus welchem Land feuern die Houthis auf Israel und Schiffe?", ["jemen"], "Teil der „Achse des Widerstands“ des Iran."],
+  ["B", "u", "Welches Land griffen die USA und Israel 2026 an?", ["iran"], "Krieg ab dem 28. Februar 2026."],
+];
+
+const MAPS = {"A":{"w":400,"h":435,"regions":[{"id":"israel","name":"Israel","d":"M170.7,248.2L179.2,240.6L178.8,233.9L180.6,230.4L196.3,216.1L190.1,211.8L200.8,194.0L209.3,175.8L211.9,165.2L213.1,164.6L219.8,143.6L228.5,100.3L229.0,91.5L230.9,88.8L235.6,90.3L238.6,87.2L240.0,82.5L238.8,80.8L241.0,66.7L242.2,65.4L241.6,64.8L248.8,65.1L257.0,63.4L262.1,67.9L273.3,64.8L276.0,58.9L276.7,51.6L279.1,45.8L283.7,49.8L285.0,47.0L287.7,46.3L291.5,41.8L297.5,39.8L301.8,33.6L300.8,38.1L297.0,40.6L300.2,42.8L299.5,43.7L285.0,48.9L283.3,73.3L285.8,102.6L290.4,101.6L286.3,104.7L284.3,104.4L280.0,108.4L281.7,116.3L280.5,117.7L280.0,117.0L280.5,119.7L279.3,119.7L281.7,122.4L280.0,125.1L281.0,126.4L279.3,128.4L279.9,130.6L278.8,131.0L280.1,133.5L267.2,130.5L266.1,122.7L263.6,121.2L255.9,121.2L249.2,118.1L246.0,121.4L238.7,125.8L237.1,128.6L235.1,137.4L233.0,139.5L232.5,143.9L234.1,144.9L234.0,147.2L230.1,151.4L233.9,169.1L232.2,174.3L233.8,177.6L236.6,180.0L236.2,184.7L233.2,185.4L231.5,187.4L234.4,187.8L239.7,185.3L242.7,188.3L248.8,189.8L248.6,188.2L251.3,188.7L250.4,183.1L251.8,182.9L252.8,186.5L254.2,186.3L255.4,188.1L254.4,193.6L255.2,195.7L253.2,199.5L245.7,196.8L243.8,197.2L238.3,202.7L231.1,207.2L228.1,211.9L227.2,220.5L222.3,230.1L223.2,233.4L227.3,235.1L236.7,233.3L247.1,233.4L251.9,231.6L265.8,221.2L271.5,220.8L271.1,229.7L268.0,236.4L268.5,239.2L266.3,243.7L269.7,253.2L269.9,258.7L266.0,266.5L265.4,272.4L260.2,279.6L259.7,286.2L256.6,290.3L255.3,296.2L250.4,306.3L245.0,324.6L246.8,331.3L243.8,342.7L245.4,354.5L240.5,363.3L237.8,374.1L237.4,382.0L233.5,392.7L232.5,400.6L229.3,411.0L225.9,416.5L223.9,416.5L221.3,411.0L220.8,401.9L218.7,391.9L211.8,372.4L211.1,365.4L200.0,332.9L193.9,326.6L194.7,319.5L192.0,314.8L190.0,302.9L177.5,269.4L170.7,248.2Z"},{"id":"westjordanland","name":"Westjordanland","d":"M233.2,173.2L233.1,170.0L233.9,169.1L232.0,162.3L232.2,159.0L229.9,152.9L234.0,147.2L234.1,144.9L232.5,143.9L233.0,139.5L235.1,137.4L237.1,128.6L238.7,125.8L250.7,118.0L255.9,121.2L263.6,121.2L266.1,122.7L267.2,130.5L280.1,133.5L280.5,135.1L279.3,135.1L281.0,146.5L280.0,147.9L281.0,147.9L280.0,155.9L277.9,160.3L278.8,162.6L276.9,165.4L278.8,176.5L277.1,179.0L279.1,186.8L278.2,188.7L280.0,194.0L277.3,197.0L273.3,206.2L271.6,220.8L265.8,221.2L251.9,231.6L247.1,233.4L236.7,233.3L227.3,235.1L223.2,233.4L222.3,230.1L227.2,220.5L228.1,211.9L231.1,207.2L238.3,202.7L243.8,197.2L245.7,196.8L253.2,199.5L255.2,195.7L254.4,193.6L255.4,188.1L254.2,186.3L252.8,186.5L251.8,182.9L250.4,183.1L251.3,188.7L248.6,188.2L248.8,189.8L242.7,188.3L239.7,185.3L234.4,187.8L231.5,187.4L233.2,185.4L236.2,184.7L236.6,180.0L233.8,177.6L232.2,174.3L233.2,173.2Z"},{"id":"gaza","name":"Gazastreifen","d":"M190.1,211.8L196.3,216.1L180.6,230.4L178.8,233.9L179.2,240.6L170.7,248.2L166.7,238.1L179.0,226.1L190.1,211.8Z"},{"id":"golan","name":"Golanhöhen","d":"M304.2,42.0L312.5,68.4L306.7,97.8L285.8,102.6L283.3,73.3L285.0,48.9L304.2,42.0Z"},{"id":"sinai","name":"Sinai-Halbinsel","d":"M166.7,238.1L190.0,302.9L192.0,314.8L194.7,319.5L193.9,326.6L200.0,332.9L211.1,365.4L211.8,372.4L218.7,391.9L220.8,401.9L221.3,411.0L223.9,416.5L221.6,418.2L218.8,422.5L219.4,423.2L218.3,425.2L217.1,425.6L217.7,426.5L211.4,433.9L212.1,435.9L210.8,439.9L210.8,444.9L207.9,448.3L206.2,454.0L207.1,465.5L203.9,467.6L203.4,469.4L203.9,477.8L201.7,479.4L201.7,484.8L202.8,486.8L202.0,490.2L192.5,509.5L193.6,512.5L187.9,520.2L183.9,532.8L113.3,532.8L102.8,526.3L97.4,518.3L92.1,514.3L88.0,508.9L89.1,508.9L88.6,505.7L87.2,505.5L86.5,506.8L88.0,508.2L85.7,506.5L84.9,500.7L82.9,496.1L85.7,487.5L81.2,480.3L80.9,464.1L78.8,461.3L77.2,461.3L73.2,458.0L71.8,454.5L63.2,444.6L57.1,440.6L55.7,435.3L53.3,433.5L51.4,429.2L51.4,423.9L45.1,419.8L44.0,418.5L44.6,417.1L43.5,418.7L44.0,419.8L42.9,419.8L43.7,411.6L42.7,407.6L40.1,405.7L40.9,392.6L37.4,386.7L33.7,383.8L35.5,381.6L35.4,378.9L31.0,373.6L32.1,371.3L30.1,368.9L31.5,368.2L31.5,365.5L29.8,368.9L31.0,372.2L29.5,370.3L26.1,370.4L23.1,373.2L22.7,378.1L25.8,379.6L16.1,392.6L13.2,398.7L12.5,404.5L12.5,245.5L15.8,246.7L28.0,260.4L33.5,262.9L46.8,260.9L60.6,253.7L53.3,258.9L38.9,263.7L42.9,263.7L41.7,265.1L44.3,265.1L45.8,263.7L47.5,264.4L57.8,259.0L59.8,259.8L58.9,261.1L59.8,260.7L61.7,259.7L59.5,259.0L60.6,257.9L64.1,260.4L64.6,262.4L63.4,262.4L67.5,263.3L68.6,261.7L67.4,260.4L71.5,259.0L72.0,255.7L69.2,257.7L69.2,259.0L62.9,258.4L65.4,258.1L69.2,253.0L75.8,249.6L77.2,249.6L74.9,250.9L79.8,257.3L76.6,258.4L78.7,261.2L77.8,264.4L85.1,263.0L82.9,261.7L88.5,259.0L89.1,260.4L90.5,259.8L92.0,261.1L91.9,259.1L93.1,259.0L89.8,258.4L98.9,257.7L98.1,255.9L100.5,255.4L100.5,253.7L116.0,257.7L137.9,252.9L153.9,246.4L166.7,238.1ZM12.5,407.4L15.6,413.0L20.9,416.7L31.8,428.3L36.0,440.6L35.7,443.0L38.2,453.5L38.3,455.7L35.4,459.7L35.5,467.0L39.4,472.0L40.1,476.0L45.8,483.4L48.7,484.0L50.6,486.1L55.7,505.5L60.6,508.2L64.4,513.3L66.9,514.3L70.9,522.3L70.3,522.9L75.6,528.2L75.4,530.3L76.9,532.8L12.5,532.8L12.5,407.4ZM102.7,252.0L106.3,255.0L89.1,247.7L91.8,247.7L102.7,252.0ZM88.5,247.0L75.2,246.7L61.2,254.4L75.4,245.4L88.5,247.0Z"},{"id":"aegypten","name":"Ägypten","d":"M11.5,406.4L12.5,407.4L12.5,532.8L-83.3,532.8L-83.3,211.6L-53.6,225.5L-37.6,221.8L-27.1,216.5L-23.9,216.6L-21.3,217.9L-14.6,229.7L-0.0,240.0L-2.6,239.4L-10.8,234.2L-9.1,234.9L-9.7,233.8L-17.1,230.2L-19.3,226.2L-17.2,226.0L-23.5,217.6L-25.9,216.8L-26.8,218.2L-27.9,217.5L-27.9,218.8L-29.1,218.2L-29.6,220.2L-27.9,220.2L-26.8,226.9L-28.2,224.8L-30.2,224.2L-29.9,223.4L-31.3,225.5L-28.5,225.5L-28.8,227.5L-26.8,228.2L-30.8,228.9L-29.6,230.2L-31.0,232.8L-28.5,234.2L-33.6,233.7L-33.7,238.4L-35.9,239.6L-36.1,241.0L-34.7,242.1L-33.6,241.6L-34.1,241.0L-31.6,241.6L-30.5,244.2L-26.2,247.0L-24.5,244.2L-24.5,247.0L-25.6,247.7L-24.5,247.7L-25.0,249.0L-22.8,248.3L-22.8,250.6L-17.8,246.3L-15.9,247.0L-17.1,247.0L-15.9,248.3L-14.8,247.0L-13.6,247.7L-13.6,254.2L-15.3,256.3L-12.5,255.0L-10.8,258.4L-13.0,260.4L-9.7,260.6L-9.7,262.4L-7.8,263.6L-5.7,262.4L-7.7,261.7L-8.5,259.7L-4.5,261.1L-5.1,259.7L-3.4,259.7L-3.9,258.4L-2.8,257.7L-1.7,258.4L-1.3,256.6L2.8,258.6L6.0,257.2L7.0,255.5L5.2,252.3L7.5,252.3L7.9,248.0L5.9,243.7L6.9,242.9L1.2,241.6L0.6,240.0L10.9,242.3L12.5,245.5L12.6,404.4L11.5,406.4Z"},{"id":"jordanien","name":"Jordanien","d":"M284.4,104.5L286.3,104.7L297.5,98.0L299.0,99.3L308.0,101.4L312.0,103.6L311.5,105.2L312.9,106.8L317.0,107.0L317.2,111.7L322.2,120.5L329.7,120.7L331.4,119.5L349.0,134.0L371.1,137.6L374.1,139.8L377.4,139.0L383.9,140.5L483.3,76.9L483.3,194.9L396.6,220.8L440.0,268.1L481.8,317.8L454.0,334.3L441.0,365.5L439.2,367.1L377.4,380.9L356.4,416.0L320.3,445.7L229.1,430.0L230.2,429.2L230.8,420.3L233.2,413.7L233.1,412.2L229.6,409.7L230.0,407.1L237.4,382.0L237.8,374.1L240.5,363.3L245.4,354.5L243.8,342.7L246.8,331.3L245.0,324.6L250.4,306.3L255.3,296.2L256.6,290.3L259.7,286.2L260.2,279.6L265.4,272.4L266.0,266.5L269.9,258.7L269.7,253.2L266.3,243.7L268.5,239.2L268.0,236.4L271.1,229.7L273.3,206.2L277.3,197.0L280.0,194.0L278.2,188.7L279.1,186.8L277.1,179.0L278.8,176.5L276.9,165.4L278.8,162.6L277.9,160.3L280.0,155.9L281.0,147.9L280.0,147.9L281.0,146.5L279.3,134.4L280.5,135.1L278.8,131.0L279.9,130.6L279.3,128.4L281.0,126.4L280.1,124.4L281.7,123.0L279.3,120.4L280.5,119.7L280.0,117.0L280.5,117.7L281.7,116.3L280.0,108.4L284.4,104.5Z"},{"id":"syrien","name":"Syrien","d":"M297.0,40.6L300.8,38.1L301.8,33.6L310.0,28.1L311.3,25.0L310.2,23.0L311.1,21.7L316.6,20.4L319.6,17.8L319.1,14.9L310.1,10.7L310.4,8.6L312.3,7.5L312.4,4.0L316.2,-1.0L320.9,-6.5L328.2,-9.8L330.5,-7.8L336.0,-10.0L346.5,-7.2L347.3,-10.5L342.6,-11.9L339.1,-15.3L340.7,-19.2L349.3,-28.8L356.3,-29.7L357.4,-33.1L367.0,-43.9L364.5,-46.9L363.6,-50.1L365.2,-53.8L363.0,-54.9L359.9,-59.0L360.4,-65.8L354.1,-69.9L352.8,-72.8L344.6,-72.7L343.3,-74.7L348.6,-78.6L349.1,-82.7L353.0,-82.9L353.3,-86.0L347.3,-86.0L342.4,-91.7L340.7,-90.5L340.1,-86.9L338.5,-85.8L319.8,-85.9L314.2,-88.0L310.7,-97.8L483.3,-97.8L483.3,76.9L384.9,140.1L375.6,139.0L374.1,139.8L371.1,137.6L349.0,134.0L331.4,119.5L329.7,120.7L322.2,120.5L317.2,111.7L317.0,107.0L312.9,106.8L311.5,105.2L312.0,103.6L308.0,101.4L299.6,99.4L306.7,97.8L312.5,68.4L304.2,42.0L299.5,43.7L300.2,42.8L297.0,40.6Z"},{"id":"libanon","name":"Libanon","d":"M242.1,64.5L242.2,62.3L245.6,59.6L247.3,56.7L246.8,56.0L247.9,56.7L250.4,51.3L250.8,48.4L249.0,45.9L252.1,42.8L255.9,28.6L262.4,23.1L266.7,10.4L266.2,9.8L267.5,8.7L268.5,4.7L269.9,3.8L273.4,-7.2L273.6,-12.0L272.5,-14.9L273.9,-15.9L276.4,-14.9L281.0,-15.6L284.5,-23.8L286.7,-24.4L285.6,-28.8L287.3,-36.1L285.9,-39.4L285.6,-44.1L287.3,-46.2L288.8,-54.9L290.7,-56.5L292.2,-55.4L295.9,-62.5L300.5,-65.0L302.0,-66.9L300.5,-69.9L308.6,-71.2L315.3,-77.1L315.8,-83.1L314.2,-88.0L319.8,-85.9L338.5,-85.8L340.1,-86.9L340.7,-90.5L342.4,-91.7L347.3,-86.0L353.3,-86.0L353.0,-82.9L349.1,-82.7L348.6,-78.6L343.3,-74.7L344.6,-72.7L352.8,-72.8L354.1,-69.9L360.4,-65.8L359.9,-59.0L363.0,-54.9L365.2,-53.8L363.6,-50.1L364.5,-46.9L367.0,-43.9L357.4,-33.1L356.3,-29.7L349.3,-28.8L340.7,-19.2L338.9,-15.7L339.6,-14.4L342.6,-11.9L347.3,-10.5L347.5,-8.5L344.9,-7.0L336.0,-10.0L330.5,-7.8L328.2,-9.8L320.9,-6.5L312.4,4.0L312.3,7.5L310.4,8.6L310.1,10.7L319.1,14.9L319.6,17.8L316.6,20.4L311.1,21.7L310.2,23.0L311.3,25.0L310.0,28.1L301.8,33.6L297.5,39.8L291.5,41.8L287.7,46.3L285.0,47.0L283.7,49.8L279.1,45.8L276.7,51.6L276.0,58.9L273.3,64.8L262.1,67.9L257.0,63.4L248.8,65.1L242.1,64.5Z"},{"id":"saudi","name":"Saudi-Arabien","d":"M208.2,532.8L211.8,522.0L217.0,510.6L214.9,497.2L219.9,481.1L220.2,475.2L218.8,474.1L221.4,467.9L222.0,463.8L221.0,460.0L222.8,456.0L225.8,441.8L228.5,439.9L227.7,436.1L228.0,434.7L229.6,434.5L229.1,430.0L318.0,445.8L322.5,444.8L356.4,416.0L377.4,380.9L439.2,367.1L441.0,365.5L454.0,334.3L481.8,317.8L440.0,268.1L396.6,220.8L483.3,194.9L483.3,532.8L208.2,532.8Z"}],"points":[{"id":"jerusalem","name":"Jerusalem","x":251.7,"y":192.6},{"id":"telaviv","name":"Tel Aviv","x":215.0,"y":163.3},{"id":"hebron","name":"Hebron","x":241.7,"y":217.0},{"id":"ramallah","name":"Ramallah","x":250.0,"y":180.9},{"id":"haifa","name":"Haifa","x":232.5,"y":93.9}]},"B":{"w":600,"h":405,"regions":[{"id":"aegypten","name":"Ägypten","d":"M118.8,146.3L126.8,170.1L125.1,172.5L123.8,180.0L121.3,185.4L121.6,189.9L119.0,192.3L119.5,193.1L113.7,189.3L107.5,182.2L106.9,176.7L101.5,170.6L99.9,163.3L97.1,168.8L100.0,171.7L100.5,176.9L103.3,182.0L111.3,191.0L111.8,192.3L110.4,191.9L111.8,194.2L110.6,194.2L114.6,199.5L116.5,204.0L115.9,204.9L115.8,207.2L122.9,219.3L129.8,235.4L137.4,243.2L134.1,242.2L133.8,243.0L133.9,248.5L134.5,249.8L136.3,255.9L138.5,258.4L142.4,259.7L150.1,268.1L86.6,268.1L87.3,265.8L86.5,265.1L84.4,268.1L11.4,268.1L11.4,174.1L8.0,161.1L11.6,153.2L9.9,145.8L12.7,142.3L13.4,141.8L13.9,143.4L16.3,143.8L22.9,142.3L38.7,145.4L40.2,147.5L44.9,147.2L45.8,149.1L51.5,149.3L58.6,152.6L64.1,150.9L70.7,146.0L71.8,147.5L73.3,147.3L72.0,146.7L73.5,145.8L73.9,143.9L74.2,144.4L74.5,144.6L74.1,143.7L76.1,144.3L81.2,142.7L76.2,145.1L78.5,145.3L82.9,143.9L81.3,142.7L82.7,142.4L88.0,144.6L91.7,143.4L92.2,143.4L92.6,143.6L95.5,146.5L91.9,143.4L90.5,146.6L93.6,147.5L94.4,149.7L96.5,148.6L95.6,146.5L100.2,149.6L104.0,148.3L101.4,149.9L104.0,148.9L105.0,149.6L105.6,148.6L105.2,149.1L104.3,149.0L106.1,147.8L106.4,149.8L109.6,148.3L110.7,148.7L112.4,148.8L118.8,146.3Z"},{"id":"israel","name":"Israel/Palästina","d":"M119.1,146.8L124.8,137.9L129.3,123.1L133.7,123.1L134.6,120.5L137.7,118.9L137.1,120.7L138.5,124.9L134.7,128.9L134.7,140.4L132.8,147.0L133.3,149.0L129.8,157.8L129.8,161.8L127.1,170.1L119.1,146.8Z"},{"id":"jordanien","name":"Jordanien","d":"M135.3,128.4L138.6,128.0L140.6,130.5L149.2,133.2L172.1,119.4L175.4,130.8L174.5,131.1L175.1,133.0L177.5,132.7L178.2,134.1L174.3,137.4L151.0,143.9L162.9,156.9L159.0,159.1L156.9,163.5L148.3,165.4L145.4,170.1L140.0,174.0L127.6,171.9L129.8,157.8L133.3,149.0L135.3,128.4Z"},{"id":"libanon","name":"Libanon","d":"M129.4,123.0L133.6,112.4L135.6,111.2L135.9,107.1L139.6,104.1L139.5,102.6L144.9,102.9L143.5,104.4L145.9,105.6L146.8,108.5L143.2,111.8L144.1,113.3L140.4,113.5L138.9,115.8L140.2,116.8L135.2,121.1L134.6,120.5L133.7,123.1L129.4,123.0Z"},{"id":"syrien","name":"Syrien","d":"M137.3,127.1L138.5,124.9L137.1,119.8L140.2,116.8L139.2,114.9L141.4,113.1L144.0,113.4L143.2,111.8L146.8,108.5L145.9,105.6L143.5,104.4L144.9,102.9L139.5,102.6L138.3,99.1L139.4,95.5L138.9,92.6L136.6,90.5L137.9,88.3L137.5,87.0L139.6,85.9L141.6,87.3L142.1,85.6L144.0,85.1L144.2,82.0L147.5,82.0L146.0,78.7L147.3,74.2L151.0,75.1L152.1,76.9L156.7,76.7L165.7,73.1L171.6,75.9L177.5,76.3L183.7,75.3L194.7,70.6L203.6,70.9L209.8,69.6L212.2,67.7L213.7,68.8L214.1,71.1L207.9,76.9L202.5,78.2L201.3,80.4L200.8,84.2L202.3,89.5L200.4,94.9L200.4,100.8L197.7,105.9L172.1,119.4L149.4,133.2L140.6,130.5L137.3,127.1Z"},{"id":"irak","name":"Irak","d":"M240.1,69.6L243.3,71.7L242.7,74.6L245.2,76.3L244.6,78.0L245.6,79.6L247.4,79.7L248.4,85.1L251.0,85.1L253.4,87.5L260.1,87.6L256.4,89.3L255.9,91.6L257.7,93.9L258.1,96.6L255.3,96.9L254.6,99.3L252.4,100.6L252.8,103.9L250.5,103.4L249.5,105.3L251.2,107.1L251.0,109.3L249.1,111.5L253.2,116.6L255.0,116.0L254.6,117.8L256.0,117.8L258.1,120.8L258.3,122.0L256.7,122.8L257.7,123.4L257.4,124.8L261.9,125.6L269.0,131.1L272.7,132.1L273.7,135.4L277.7,139.8L275.9,145.0L275.8,150.4L279.8,150.5L279.8,157.4L283.2,159.4L286.1,164.1L279.3,163.4L279.0,162.3L278.9,162.0L279.0,163.5L275.8,162.2L270.3,163.0L266.3,170.7L262.5,175.3L241.1,173.9L210.6,149.3L191.3,138.3L176.5,135.7L178.2,134.1L177.5,132.7L175.1,133.0L174.5,131.1L175.4,130.8L172.1,119.4L197.7,105.9L200.4,100.8L200.4,94.9L202.3,89.5L200.8,84.2L201.3,80.4L202.5,78.2L207.9,76.9L218.0,67.3L222.7,67.1L230.8,69.3L234.0,67.8L235.7,68.8L235.1,70.8L236.3,72.3L240.1,69.6Z"},{"id":"iran","name":"Iran","d":"M242.4,37.4L249.8,45.7L257.8,47.6L262.8,47.2L269.2,41.7L279.3,36.6L283.6,40.8L280.8,42.2L283.0,45.7L279.5,47.7L283.2,51.0L284.4,50.8L286.7,53.7L289.8,53.2L290.6,60.1L292.8,63.8L305.2,66.8L306.7,69.9L314.6,75.0L325.2,77.4L349.6,72.5L345.0,73.5L349.7,74.3L349.7,71.6L348.5,67.4L357.1,66.2L358.7,65.1L359.1,62.3L362.7,59.5L369.4,57.3L376.3,57.8L377.9,55.5L384.9,56.4L386.5,55.2L388.6,59.3L397.9,61.6L400.3,63.6L405.4,62.8L411.4,65.0L413.1,69.2L419.6,71.6L423.4,76.7L433.0,76.7L433.7,83.4L432.6,85.4L433.9,86.4L434.4,90.9L432.3,94.4L431.8,100.5L430.5,102.8L427.6,104.4L429.8,107.0L426.9,107.1L425.2,109.3L425.4,115.9L430.1,117.5L426.0,123.5L429.1,134.0L429.0,143.9L439.1,145.5L440.7,150.2L440.4,152.4L429.3,165.3L435.0,171.6L437.7,178.2L441.5,182.5L446.9,184.1L449.4,186.6L451.6,186.4L452.2,196.2L451.4,199.2L456.4,199.3L458.1,201.1L457.1,201.8L457.5,204.1L456.3,207.3L447.6,208.4L446.1,209.2L445.8,211.0L440.8,212.8L439.9,218.1L438.8,218.8L438.3,225.1L435.9,228.0L426.8,225.2L425.8,223.0L424.0,223.9L424.9,225.0L413.1,222.8L408.3,223.6L405.7,221.5L401.0,220.8L397.0,221.5L395.7,219.8L393.5,220.5L393.3,219.1L388.1,218.6L384.2,202.6L382.9,202.5L382.2,200.8L374.3,200.6L372.1,202.3L368.9,202.7L367.2,205.5L364.3,205.4L358.7,209.3L354.1,207.8L353.1,206.4L346.2,206.5L343.0,203.0L333.2,198.1L334.0,196.8L331.6,194.4L326.3,191.8L319.2,190.5L315.2,180.0L312.3,177.4L313.7,175.8L310.4,174.6L310.5,170.6L304.6,164.3L303.8,160.9L297.5,163.1L296.9,161.4L294.1,161.4L293.8,160.0L290.3,158.5L293.6,158.9L293.7,156.8L291.0,156.7L291.7,157.8L290.5,158.0L289.7,158.9L290.3,162.9L285.0,163.6L284.2,160.6L279.8,157.4L279.8,150.5L275.8,150.4L275.9,145.0L277.7,139.8L273.7,135.4L272.7,132.1L269.0,131.1L261.9,125.6L257.4,124.8L257.7,123.4L256.7,122.8L258.3,122.0L258.1,120.8L256.0,117.8L254.6,117.8L255.0,116.0L253.2,116.6L249.1,111.5L251.0,109.3L251.2,107.1L249.5,105.3L250.5,103.4L252.8,103.9L252.4,100.6L254.6,99.3L255.3,96.9L258.1,96.6L257.7,93.9L255.9,91.6L256.4,89.3L260.1,87.6L253.4,87.5L251.0,85.1L248.4,85.1L247.4,79.7L245.5,79.5L244.6,78.0L245.1,76.0L242.6,74.4L243.3,71.7L241.8,70.6L242.3,68.1L239.7,66.3L240.0,62.5L235.4,60.2L238.4,54.4L236.4,53.8L236.2,47.8L233.2,40.9L237.5,40.3L238.4,36.6L239.6,35.8L242.4,37.4ZM371.6,203.9L376.2,203.3L372.2,206.6L371.4,206.0L364.5,208.6L364.5,207.1L370.2,205.3L370.0,203.3L371.6,203.9Z"},{"id":"kuwait","name":"Kuwait","d":"M279.1,163.7L281.7,169.4L279.2,169.0L276.2,171.8L280.8,171.9L281.5,176.3L284.2,179.9L283.7,181.2L284.7,182.5L275.7,182.6L273.0,176.6L262.5,175.3L266.3,170.7L269.6,163.4L275.8,162.2L279.1,163.7ZM283.5,167.6L281.5,168.3L280.1,166.1L281.9,164.4L281.0,163.7L281.8,163.7L283.6,166.2L283.5,167.6Z"},{"id":"saudi","name":"Saudi-Arabien","d":"M313.2,233.6L315.0,234.6L317.7,233.7L318.1,235.1L319.2,233.6L320.4,234.3L317.8,237.9L321.2,238.5L321.5,240.9L332.7,255.8L362.4,259.9L363.3,258.9L368.6,268.3L360.9,294.3L326.0,307.3L291.7,312.8L281.5,318.4L274.8,327.4L272.9,332.2L269.8,334.1L267.6,334.0L264.6,329.8L260.1,330.5L249.7,329.3L246.6,327.8L234.7,328.1L232.0,329.5L226.2,326.6L223.3,329.2L224.3,329.9L222.7,332.3L223.5,337.8L222.3,337.7L221.8,339.5L218.9,341.7L218.0,337.0L213.9,331.0L213.9,333.1L213.2,327.5L207.2,322.5L203.8,317.4L203.1,314.2L200.5,311.2L200.1,306.4L198.9,305.6L197.4,300.7L195.3,299.3L195.1,297.1L194.1,297.3L192.6,294.7L187.4,290.6L183.6,289.6L176.8,279.7L175.7,277.0L176.8,275.8L176.0,271.3L174.0,268.0L174.8,268.0L176.4,262.8L175.6,263.3L174.9,258.0L172.4,255.0L168.4,244.7L162.4,240.1L162.5,239.2L161.5,239.9L156.5,237.1L156.8,236.1L153.2,230.8L154.4,230.5L154.3,226.5L150.7,220.4L148.0,218.6L147.9,215.5L145.8,214.3L140.2,203.9L130.1,189.5L130.7,188.9L124.8,187.8L124.0,188.3L124.3,188.7L123.6,189.2L123.2,188.1L125.9,182.7L127.6,171.9L140.6,173.9L145.4,170.1L148.3,165.4L156.9,163.5L159.0,159.1L162.9,156.9L151.0,143.9L174.3,137.4L176.6,135.7L190.7,138.1L210.6,149.3L241.1,173.9L273.0,176.6L275.7,182.6L285.4,183.1L285.1,184.5L285.9,184.3L287.2,189.0L288.8,189.5L288.3,190.1L289.9,191.9L288.7,193.3L289.9,193.7L289.3,194.7L294.1,195.5L294.9,196.8L292.7,196.9L294.3,197.3L293.9,198.3L294.9,198.2L295.6,200.7L297.9,200.1L299.4,203.2L304.8,207.1L302.8,206.3L303.3,209.3L305.4,211.5L304.6,215.3L303.3,213.1L302.8,215.7L304.1,215.9L305.9,220.6L304.6,219.2L304.6,219.7L308.4,223.1L309.5,228.1L313.2,233.6ZM210.4,335.9L211.8,338.9L210.7,337.4L209.2,337.7L206.9,334.8L208.6,336.7L210.1,337.1L210.4,335.9ZM209.7,336.6L207.8,334.8L208.9,334.0L207.9,333.5L208.1,333.3L209.0,333.8L209.7,336.6Z"},{"id":"tuerkei","name":"Türkei","d":"M226.1,17.3L229.8,22.7L229.6,24.7L227.9,26.4L229.8,30.5L229.1,31.2L236.8,32.2L242.4,37.4L239.6,35.8L238.4,36.6L237.5,40.3L233.2,40.9L236.2,47.8L236.4,53.8L238.4,54.4L235.4,60.2L240.0,62.5L239.6,66.1L242.3,68.1L241.9,70.1L240.1,69.6L236.3,72.3L235.1,70.8L235.7,68.8L234.0,67.8L230.8,69.3L218.8,67.0L216.1,70.1L213.9,70.5L213.7,68.8L212.2,67.7L209.8,69.6L203.6,70.9L194.7,70.6L183.7,75.3L177.5,76.3L171.6,75.9L165.7,73.1L156.7,76.7L152.1,76.9L151.0,75.1L147.3,74.2L146.0,78.7L147.6,81.9L144.2,82.0L144.0,85.1L142.1,85.6L141.4,87.3L138.8,86.1L139.5,84.7L137.3,81.0L142.3,76.6L142.0,74.5L140.0,72.9L135.2,75.3L134.9,76.0L136.4,75.6L135.4,77.1L132.2,77.9L124.6,74.3L119.7,77.3L116.0,82.2L115.0,80.9L112.9,83.2L106.7,83.2L102.6,84.6L97.5,82.7L93.4,77.8L85.5,74.4L77.9,73.3L76.5,74.8L76.5,78.1L74.9,82.0L71.7,81.1L66.1,83.4L59.4,79.9L59.6,77.8L58.4,77.8L59.4,76.3L57.5,75.2L56.3,77.1L51.9,73.4L51.2,74.7L49.6,73.9L50.0,75.6L47.0,77.6L46.1,77.1L47.6,76.6L46.2,76.0L48.0,75.6L48.0,74.5L45.6,75.3L43.3,75.1L42.8,76.4L39.7,76.3L39.1,75.7L42.5,74.4L46.9,74.8L47.1,72.7L48.5,73.1L50.4,71.4L38.0,72.4L37.9,70.3L41.5,70.3L42.1,68.3L40.4,68.6L39.7,66.5L37.2,67.2L37.4,64.1L35.1,63.2L37.9,62.2L37.7,59.0L33.5,58.4L32.2,56.0L30.2,57.5L26.0,55.2L29.3,53.2L27.8,52.9L28.1,50.0L30.6,52.1L30.2,53.4L31.1,54.8L31.5,53.2L32.6,54.2L36.9,53.0L34.2,53.2L31.7,50.3L35.7,47.2L32.7,46.4L33.5,44.6L30.4,42.2L34.2,38.2L24.1,39.3L25.3,33.0L31.9,27.4L38.3,26.6L40.2,28.5L43.8,28.6L45.2,27.6L42.9,26.2L43.8,25.7L47.0,26.5L46.0,27.9L58.9,27.9L60.0,27.0L55.8,25.5L64.0,23.2L69.2,23.1L61.2,22.1L58.3,19.2L59.0,18.6L59.3,17.8L59.1,17.6L60.2,16.6L84.2,18.4L86.1,17.1L86.3,15.5L96.3,10.2L108.6,6.3L124.6,7.2L128.4,5.3L130.7,6.2L129.2,7.5L131.6,10.3L134.9,11.4L140.3,10.4L141.4,13.6L144.4,16.3L148.6,14.8L153.0,17.7L157.6,19.1L160.6,18.0L161.9,19.8L167.0,20.7L179.8,18.1L188.1,20.6L202.6,14.7L204.1,12.9L207.5,14.1L209.1,13.0L215.1,14.0L217.4,11.9L219.3,12.1L218.6,13.0L223.5,15.7L222.6,16.4L224.0,17.4L226.1,17.3ZM47.0,7.5L46.3,8.9L49.3,12.8L59.5,16.5L58.2,19.5L53.9,20.0L53.0,18.6L52.9,19.7L48.5,18.5L45.9,20.0L41.1,19.8L38.3,23.5L31.3,26.7L25.1,32.0L26.5,29.7L25.9,28.4L33.0,24.8L23.9,24.1L23.7,23.1L27.5,20.1L27.0,16.4L30.7,14.9L30.2,11.6L27.2,10.3L27.2,9.3L29.4,8.8L30.4,7.0L35.5,5.5L38.1,5.3L41.3,7.8L44.5,6.6L47.0,7.5ZM23.4,30.8L20.6,31.4L19.4,31.0L22.4,29.5L23.4,30.8Z"},{"id":"afghanistan","name":"Afghanistan","d":"M588.9,71.7L582.9,74.3L573.1,73.5L561.7,75.5L556.6,78.7L556.7,79.8L554.7,79.0L554.1,80.7L550.2,83.4L549.6,84.6L551.7,85.9L554.5,90.9L554.8,92.7L553.7,94.1L555.0,95.6L547.1,104.2L549.0,106.5L548.3,110.4L542.0,111.9L534.4,110.9L534.1,112.1L535.4,114.4L537.3,114.8L539.4,120.0L535.9,122.6L530.0,123.8L528.7,127.2L529.2,128.7L527.0,131.2L527.8,138.1L524.7,141.6L522.0,142.5L520.5,140.2L517.5,140.1L518.4,140.9L514.2,139.6L512.2,142.0L507.6,143.4L509.9,146.0L505.0,147.7L500.3,146.3L497.4,147.8L495.7,150.7L493.6,151.4L491.9,162.7L493.3,164.0L491.6,165.6L478.1,169.5L471.6,169.1L467.0,171.5L461.0,170.0L448.3,171.2L429.3,165.3L440.4,152.4L440.7,150.2L439.1,145.5L429.0,143.9L429.1,134.0L426.0,123.5L430.1,117.5L425.4,115.9L425.2,109.3L426.9,107.1L429.8,107.0L427.6,104.4L430.5,102.8L431.8,100.5L432.3,94.7L434.2,90.0L438.1,92.4L442.8,92.3L445.4,94.2L446.1,96.2L447.8,94.4L450.8,94.8L455.3,92.4L455.3,89.9L456.9,88.9L455.6,86.9L466.5,85.0L466.7,83.6L471.6,81.4L475.1,72.7L475.1,70.4L478.4,68.9L483.9,68.6L486.5,64.4L492.8,67.6L501.0,66.9L504.0,69.5L506.8,68.2L509.7,68.9L510.0,70.5L512.9,72.9L520.4,68.3L523.3,68.3L523.0,67.5L527.9,70.4L529.4,69.0L528.7,66.2L530.2,64.3L535.0,63.8L537.8,64.8L539.2,62.7L537.9,59.5L541.4,57.3L543.7,53.5L547.0,52.7L551.7,55.6L550.6,59.8L554.5,60.2L552.6,71.0L555.2,76.0L557.3,75.8L562.3,72.3L566.9,71.5L568.4,69.0L574.3,65.8L579.7,66.3L577.8,68.5L579.1,69.1L586.2,66.3L590.2,66.8L592.9,68.9L590.9,68.0L586.8,69.7L588.9,71.7Z"},{"id":"jemen","name":"Jemen","d":"M326.0,307.5L338.9,338.1L332.4,340.7L329.6,343.1L328.0,346.7L328.9,351.5L318.8,356.6L295.6,364.2L292.3,365.9L287.7,372.1L281.8,373.1L279.8,371.9L272.6,377.2L264.5,380.1L252.4,381.3L249.4,384.8L246.0,386.2L245.3,388.8L244.4,388.6L244.8,387.6L243.3,389.3L240.1,388.1L237.9,390.0L232.4,391.0L228.4,388.9L226.8,389.9L226.9,387.7L224.0,382.0L224.6,376.3L220.9,365.9L221.6,366.9L220.0,361.1L220.7,362.0L220.6,360.3L219.8,357.8L216.8,356.4L218.0,354.8L219.0,356.8L217.8,350.4L219.4,347.6L218.9,341.7L221.8,339.5L222.3,337.7L223.5,337.8L222.7,332.3L224.3,330.1L223.3,329.2L224.9,327.4L227.2,326.7L232.0,329.5L234.7,328.1L246.6,327.8L249.7,329.3L260.1,330.5L264.6,329.8L267.6,334.0L269.8,334.1L272.9,332.2L274.8,327.4L281.5,318.4L291.7,312.8L326.0,307.5ZM355.3,391.7L351.2,394.2L346.4,394.9L341.4,391.7L343.9,389.5L347.7,391.0L350.9,389.6L355.3,391.7Z"},{"id":"vae","name":"Vereinigte Arab. Emirate","d":"M374.6,220.2L377.1,221.9L377.3,229.1L374.0,232.3L372.4,230.7L373.2,230.6L372.6,229.2L370.5,230.3L370.0,238.9L372.0,239.0L372.8,240.8L366.5,242.4L367.4,244.9L363.8,253.4L362.6,259.9L332.7,255.8L321.3,240.6L321.5,236.9L322.0,238.9L323.6,238.5L324.0,241.9L325.4,242.4L330.2,241.8L333.2,239.2L348.1,241.1L354.5,238.1L355.2,236.1L356.2,236.1L354.4,234.9L356.3,235.3L357.0,232.1L362.1,228.6L364.5,225.4L365.0,226.2L364.7,225.1L367.6,221.3L368.5,221.8L372.3,218.7L373.7,214.9L375.0,215.6L374.6,220.2ZM345.3,239.8L347.7,238.3L349.1,239.6L346.9,240.2L345.3,239.8Z"},{"id":"katar","name":"Katar","d":"M312.5,232.1L311.7,222.4L312.8,222.7L312.2,220.8L313.1,220.5L313.3,221.9L314.3,220.4L313.3,219.9L314.4,216.0L317.5,213.7L321.3,217.3L320.1,222.0L321.7,228.5L318.5,234.4L317.8,233.2L314.3,234.5L312.5,232.1Z"},{"id":"oman","name":"Oman","d":"M373.7,214.9L375.2,212.3L375.3,213.0L377.5,212.9L376.4,212.9L377.1,210.7L378.7,211.1L377.5,212.2L378.4,213.8L376.6,213.5L378.3,214.5L377.2,215.2L378.1,216.4L376.1,220.6L374.5,220.1L375.0,215.6L373.7,214.9ZM376.6,229.2L379.9,235.4L386.6,242.8L405.0,247.9L413.8,260.7L417.4,261.4L417.2,264.9L411.8,275.3L408.4,277.5L404.0,283.4L404.6,284.2L402.2,288.8L398.5,288.9L398.5,286.2L394.4,290.8L392.5,297.8L394.0,307.4L386.9,308.5L382.2,310.6L380.3,313.0L379.4,318.4L377.0,321.1L366.4,322.4L363.8,326.4L364.2,330.4L361.5,333.3L350.5,333.3L345.0,336.6L338.9,338.1L326.0,307.3L360.9,294.3L368.6,268.3L363.3,258.9L363.8,253.4L367.4,244.9L366.5,242.4L372.8,240.8L372.0,239.0L370.0,238.9L370.8,229.9L372.9,229.4L373.2,230.6L372.3,230.5L373.7,232.4L376.6,229.2ZM406.7,285.1L407.2,287.5L403.7,292.0L403.7,289.4L406.7,285.1Z"},{"id":"pakistan","name":"Pakistan","d":"M605.7,79.5L604.9,84.6L606.9,85.3L607.8,87.5L611.7,86.7L611.7,101.4L606.1,102.3L601.8,104.6L585.9,101.1L581.6,102.7L580.0,106.0L582.4,108.3L581.5,110.8L585.7,111.6L582.1,114.6L584.4,117.8L582.6,121.9L586.2,124.3L586.6,127.3L590.5,126.4L590.6,131.1L594.5,131.2L598.4,133.9L597.6,135.3L592.2,137.0L588.8,139.8L588.2,141.1L589.7,144.4L588.4,148.1L590.2,149.3L586.2,151.8L580.8,158.6L581.9,161.0L575.2,164.4L570.1,175.9L563.4,179.6L561.0,185.0L558.2,187.8L557.8,190.1L545.6,193.5L544.2,193.0L542.2,189.4L539.9,189.4L530.5,201.0L530.1,206.1L537.8,208.8L536.7,216.0L538.8,219.6L543.5,220.0L543.5,223.6L548.3,233.0L547.0,234.3L548.4,236.6L544.7,238.9L542.7,238.5L542.0,236.3L537.2,237.9L535.6,239.7L523.2,237.7L522.4,238.8L521.3,237.6L521.1,242.4L516.5,242.3L514.8,244.0L514.5,243.1L514.4,245.9L513.4,245.5L513.8,244.3L512.8,242.7L512.8,244.9L510.9,243.1L510.7,244.4L508.4,244.5L508.5,242.8L508.1,243.9L506.5,243.3L507.2,241.0L505.1,241.0L504.5,239.5L504.3,237.6L505.2,237.4L502.7,233.6L503.9,232.1L496.9,230.9L497.9,226.5L493.7,220.6L490.4,222.6L493.2,221.6L495.1,223.6L492.3,222.6L485.3,224.3L474.7,224.6L473.7,226.7L472.6,225.3L467.1,224.4L467.8,223.0L466.5,222.9L465.7,223.4L466.7,224.3L461.0,224.1L459.8,225.0L460.2,226.3L448.9,225.4L446.7,226.8L447.2,227.7L444.4,226.0L443.9,227.4L439.6,228.5L440.2,226.4L437.9,226.2L438.8,218.8L439.9,218.1L440.8,212.8L445.8,211.0L446.1,209.2L447.6,208.4L456.0,207.6L457.4,204.3L457.1,201.8L458.1,201.1L456.4,199.3L451.4,199.2L452.2,196.2L451.6,186.4L449.4,186.6L446.9,184.1L441.5,182.5L437.7,178.2L435.0,171.6L429.3,165.3L448.3,171.2L461.0,170.0L467.0,171.5L471.6,169.1L478.1,169.5L491.6,165.6L493.3,164.0L491.9,162.7L493.6,151.4L495.7,150.7L497.4,147.8L500.3,146.3L505.0,147.7L509.9,146.0L507.6,143.4L512.2,142.0L514.2,139.6L518.4,140.9L517.5,140.1L520.5,140.2L522.0,142.5L524.7,141.6L527.8,138.1L527.0,131.2L529.2,128.7L528.7,127.2L530.0,123.8L535.9,122.6L539.4,120.0L537.3,114.8L535.4,114.4L534.1,112.1L534.4,110.9L542.0,111.9L548.3,110.4L549.0,106.5L547.1,104.2L555.0,95.6L553.7,94.1L554.8,92.4L553.0,87.7L549.5,84.4L554.7,79.0L556.7,79.8L556.6,78.7L561.2,75.7L565.8,74.3L578.3,73.3L582.9,74.3L590.2,71.2L592.7,73.1L595.3,72.0L598.3,73.0L599.2,75.5L602.7,75.5L605.7,79.5Z"},{"id":"bahrain","name":"Bahrain","d":"M309.8,213.7L310.1,213.3L310.3,213.8L310.4,213.8L310.3,214.2L310.1,214.3L310.1,216.2L309.9,217.6L309.5,218.5L309.1,217.2L308.4,216.3L308.3,215.9L308.6,215.1L308.1,213.6L308.3,212.8L308.5,212.6L309.3,212.8L309.7,212.6L309.9,213.2L309.3,213.2L309.8,213.7ZM307.4,213.7L307.8,213.6L307.8,214.2L307.4,214.1L307.3,213.9L307.4,213.7ZM309.9,212.1L310.5,212.1L310.6,212.5L310.9,212.8L310.8,213.1L310.5,212.6L310.0,212.6L309.9,212.3L309.9,212.1ZM311.6,220.0L312.2,219.3L312.0,219.7L312.2,219.9L311.8,220.1L312.0,220.5L311.7,221.2L311.5,221.0L311.6,220.7L311.6,220.0Z"},{"id":"zypern","name":"Zypern","d":"M113.0,98.4L111.9,100.4L104.4,103.0L98.6,101.7L96.4,97.1L98.0,97.5L100.9,95.6L102.8,97.3L109.7,96.0L110.2,98.4L110.9,97.5L113.0,98.4ZM114.2,97.4L116.8,97.3L117.7,98.5L114.6,98.5L114.2,97.4Z"},{"id":"sudan","name":"Sudan","d":"M-11.6,351.6L-9.7,350.3L-0.2,350.2L-0.2,294.3L11.4,294.2L11.4,268.1L84.4,268.1L86.5,265.1L87.3,265.8L86.6,268.1L107.0,268.1L111.4,271.9L116.5,271.1L117.5,268.1L150.1,268.1L150.1,272.6L155.1,280.4L154.4,281.0L152.7,278.4L154.1,286.8L154.3,299.7L156.5,309.1L157.7,311.0L159.3,310.7L162.2,312.7L164.5,314.9L164.9,317.1L166.7,316.3L165.6,317.5L167.7,317.4L170.1,320.2L165.8,326.6L164.0,327.2L163.6,326.3L157.2,329.3L156.2,333.0L151.1,332.6L151.5,335.5L150.0,339.8L150.9,342.9L144.8,357.8L145.9,369.2L144.4,377.9L141.4,385.3L141.2,389.4L136.1,390.2L131.9,398.5L128.7,401.8L127.6,413.6L125.4,416.1L123.0,413.5L119.7,418.4L110.9,418.4L106.5,415.3L105.8,404.0L107.3,396.1L101.7,396.0L101.9,398.8L94.2,398.8L97.3,402.7L98.3,410.5L91.8,418.4L-9.0,418.4L-11.7,415.9L-11.6,351.6Z"},{"id":"libyen","name":"Libyen","d":"M-11.2,128.8L-9.9,131.0L-10.7,132.9L-8.0,135.2L-8.2,134.4L-1.9,135.3L1.1,137.2L11.4,137.7L13.5,141.7L9.9,145.8L11.6,153.2L8.0,161.1L11.4,174.1L11.4,294.2L-0.2,294.3L-0.2,300.8L-11.7,294.5L-11.2,128.8Z"},{"id":"turkmenistan","name":"Turkmenistan","d":"M433.9,89.6L433.9,86.4L432.6,85.4L433.7,83.4L433.0,76.7L423.4,76.7L419.6,71.6L413.1,69.2L411.4,65.0L405.4,62.8L400.3,63.6L397.9,61.6L388.6,59.3L386.6,55.2L384.9,56.4L377.9,55.5L375.3,57.9L366.4,57.7L359.5,62.0L358.7,65.1L357.1,66.2L348.5,67.4L347.5,52.0L349.3,46.9L346.0,44.7L346.3,42.6L345.8,44.7L344.5,43.2L344.4,41.1L339.6,41.3L339.7,43.4L338.9,40.5L341.1,37.1L340.4,38.9L344.5,39.6L346.4,38.9L344.1,36.9L342.7,37.3L342.3,35.7L344.6,33.1L336.9,32.4L338.0,35.7L334.8,32.0L334.8,26.4L336.3,24.1L336.9,18.5L339.2,22.6L342.2,21.8L343.5,23.1L345.1,21.1L346.3,24.5L351.5,23.1L354.2,23.9L352.4,21.0L357.0,21.7L358.4,20.1L357.4,18.7L358.5,19.1L350.4,13.2L347.4,4.9L339.8,5.2L337.4,6.7L335.2,10.8L336.9,10.8L335.7,14.7L336.5,19.0L335.1,14.7L332.8,12.8L333.1,11.2L331.3,9.8L337.6,4.9L350.9,2.1L360.1,7.4L366.7,16.1L371.8,15.3L384.6,16.3L386.3,14.8L384.7,13.5L384.2,7.9L388.9,4.4L394.4,4.0L395.1,0.9L396.3,0.0L401.8,2.6L397.5,-1.6L402.3,-2.0L403.0,-3.8L406.5,-0.6L409.5,-0.3L410.8,2.0L417.9,2.6L419.7,3.9L419.4,6.4L418.3,7.0L422.4,9.4L420.0,9.8L421.3,12.0L420.3,12.9L420.5,14.5L425.0,16.8L429.4,16.3L434.3,17.6L436.1,15.7L441.3,18.0L444.3,25.1L446.8,27.1L448.0,32.6L462.6,43.3L467.8,46.4L469.9,46.1L484.7,55.7L487.9,55.3L496.8,59.5L495.4,61.7L495.7,66.0L494.8,67.6L486.5,64.4L483.9,68.6L475.4,70.1L471.6,81.4L466.7,83.6L466.5,85.0L455.6,86.9L456.9,88.9L455.3,89.9L455.3,92.4L450.8,94.8L447.8,94.4L446.1,96.2L445.4,94.2L442.8,92.3L438.1,92.4L433.9,89.6Z"},{"id":"eritrea","name":"Eritrea","d":"M220.2,390.7L217.6,394.1L215.3,392.1L214.1,392.7L211.9,389.2L209.1,387.4L206.4,382.5L200.3,377.7L196.1,371.3L188.7,366.8L185.2,367.1L180.8,365.2L177.2,366.9L174.9,364.1L173.2,366.2L168.1,367.2L165.8,363.8L163.2,363.2L161.8,361.2L157.9,371.3L154.9,366.7L152.9,367.2L152.2,369.0L148.5,368.3L145.9,369.2L144.8,357.8L150.9,342.9L150.0,339.8L151.5,335.5L151.1,332.6L156.2,333.0L157.2,329.3L163.6,326.3L164.0,327.2L165.8,326.6L170.1,320.3L174.9,331.3L178.2,347.4L179.8,349.0L180.1,352.7L181.9,353.0L183.1,358.4L184.2,358.5L184.7,357.3L183.8,354.5L185.0,353.0L187.3,355.1L186.7,356.5L188.3,359.8L189.7,360.7L192.4,359.4L194.5,360.9L195.3,363.6L200.0,364.3L205.9,373.4L209.4,374.7L211.0,377.3L213.1,378.2L214.1,382.8L215.9,382.7L218.8,387.7L220.5,388.5L221.4,387.0L222.4,388.1L222.7,389.6L220.2,390.7ZM189.5,350.4L191.0,352.1L186.2,351.6L185.7,350.4L187.4,350.9L185.6,349.9L186.8,348.6L185.8,347.9L188.0,349.0L188.3,351.2L189.5,350.4Z"},{"id":"aserbaidschan","name":"Aserbaidschan","d":"M244.7,15.8L247.9,13.7L250.1,14.0L253.3,15.2L252.7,15.7L254.2,16.9L258.8,17.0L262.1,19.0L264.3,15.9L258.4,11.0L261.3,8.0L262.9,9.3L264.9,8.5L268.3,12.3L269.6,12.4L271.1,15.7L277.6,17.0L280.2,13.6L284.2,11.8L286.4,8.6L291.8,14.2L293.5,18.9L297.5,22.4L297.5,24.1L305.7,26.2L307.5,29.6L305.6,28.2L301.7,27.9L297.0,30.7L296.2,36.5L294.6,38.9L296.0,42.0L294.4,41.4L293.6,45.3L292.2,46.2L293.0,44.7L290.9,43.4L289.3,47.4L289.8,53.2L286.7,53.7L284.4,50.8L283.2,51.0L279.5,47.7L283.0,45.7L280.8,42.2L283.6,40.8L279.3,36.6L269.2,41.7L262.3,47.3L260.9,43.2L263.3,42.9L260.5,40.4L262.4,38.5L258.5,38.0L253.3,33.5L251.4,33.1L254.8,32.6L256.1,29.8L251.5,27.5L249.2,24.7L251.6,21.4L249.5,19.4L245.5,18.8L247.0,18.0L245.1,17.0L244.7,15.8ZM257.8,47.6L249.8,45.7L248.3,43.1L246.4,43.0L242.0,36.6L245.1,35.7L246.4,38.2L249.7,39.4L253.8,38.6L253.5,40.9L256.1,42.5L257.8,47.6Z"},{"id":"armenien","name":"Armenien","d":"M245.1,16.6L247.0,17.7L245.5,18.8L249.5,19.4L251.6,21.4L249.0,23.9L250.8,26.9L256.1,29.8L254.8,32.6L251.4,33.1L253.3,33.5L258.5,38.0L262.4,38.5L260.5,40.4L263.3,42.9L260.9,43.2L262.3,47.3L257.9,47.5L255.8,43.8L256.1,42.5L253.5,40.9L253.6,38.4L249.7,39.4L246.4,38.2L245.1,35.7L242.0,36.6L236.8,32.2L229.1,31.2L229.8,30.5L227.9,26.4L229.6,24.7L229.8,22.7L226.5,18.2L235.1,16.6L245.1,16.6Z"},{"id":"georgien","name":"Georgien","d":"M207.1,7.8L203.0,-3.1L199.8,-3.9L196.4,-7.4L190.3,-8.4L189.0,-10.7L186.2,-11.6L186.9,-13.1L194.9,-13.1L204.8,-9.4L219.4,-8.7L223.2,-5.8L230.7,-3.2L229.8,-1.6L232.3,-0.7L238.9,-3.3L242.0,-1.4L243.0,-3.4L246.5,-2.5L248.4,-0.4L253.3,0.4L252.0,3.9L261.0,7.6L260.1,9.6L258.5,9.9L258.6,11.6L264.4,16.1L261.8,19.0L259.0,17.1L256.0,17.4L252.9,16.1L253.3,15.2L247.9,13.7L242.6,16.0L242.9,16.9L235.1,16.6L226.6,18.2L222.6,16.4L223.5,15.7L218.6,13.0L219.0,12.0L216.5,12.0L215.1,14.0L209.1,13.0L207.5,14.1L204.1,12.9L207.1,7.8Z"},{"id":"usbekistan","name":"Usbekistan","d":"M550.5,28.4L543.2,30.1L542.0,28.2L540.2,27.9L540.2,26.5L544.9,23.0L540.2,19.2L539.2,21.2L532.6,24.4L528.4,22.5L527.9,24.9L526.6,25.3L527.9,28.2L526.7,28.8L527.6,30.1L519.4,30.5L524.1,31.5L521.6,31.6L522.9,34.3L521.5,32.9L521.8,34.2L519.9,34.7L518.6,38.6L509.3,37.6L506.7,38.7L505.0,42.9L508.7,44.0L509.0,45.9L513.8,46.0L514.6,47.8L513.4,48.5L513.3,51.8L516.8,56.6L510.6,65.0L510.1,69.4L506.8,68.2L504.0,69.5L501.0,66.9L495.1,67.0L496.6,58.9L487.9,55.3L484.7,55.7L469.9,46.1L467.4,46.3L448.8,33.5L446.8,27.1L444.3,25.1L441.3,18.0L436.1,15.7L434.3,17.6L429.4,16.3L425.0,16.8L420.5,14.5L420.3,12.9L421.3,12.0L420.0,9.8L422.4,9.4L418.3,7.0L419.4,6.4L419.7,3.9L417.9,2.6L410.8,2.0L409.5,-0.3L406.5,-0.6L403.0,-3.8L402.3,-2.0L397.5,-1.6L401.8,2.6L396.3,0.0L395.1,0.9L394.4,4.0L388.9,4.4L384.2,7.9L384.7,13.5L386.3,14.8L384.8,16.2L372.6,15.4L372.5,-13.1L479.6,-13.1L483.7,-10.4L486.9,-4.9L490.5,-6.4L489.4,6.5L495.2,6.6L497.9,17.5L511.9,17.0L514.2,19.2L512.5,22.1L519.5,24.9L519.3,20.7L524.6,16.9L524.7,14.7L529.0,13.4L531.5,10.9L534.9,10.3L540.1,5.7L542.7,6.3L544.5,4.0L548.1,2.7L550.3,4.4L545.8,6.1L545.4,7.6L537.9,12.8L541.2,14.3L543.7,13.4L544.9,16.5L549.7,18.2L550.0,17.1L552.4,17.9L552.5,15.1L554.4,15.4L555.4,12.5L557.7,17.1L561.1,17.2L561.1,19.6L563.1,18.7L566.9,21.4L572.5,21.8L566.5,26.0L563.3,24.8L563.8,27.6L561.2,26.7L558.7,28.6L559.4,29.6L557.3,29.4L555.8,30.8L554.9,29.3L553.6,30.0L550.5,28.4ZM547.7,30.6L550.4,32.1L550.0,34.1L547.8,34.2L547.0,31.4L547.7,30.6Z"},{"id":"tadschikistan","name":"Tadschikistan","d":"M547.3,29.9L543.7,31.3L541.5,34.0L542.0,32.2L536.0,30.0L530.3,31.1L530.1,33.7L527.9,32.9L527.1,34.9L527.6,38.7L535.7,38.8L538.3,37.7L538.5,39.0L541.5,37.9L544.9,40.8L552.9,37.8L553.5,39.8L556.2,39.9L556.3,42.2L559.8,40.9L561.9,43.3L562.9,41.5L565.3,40.9L572.8,41.1L577.9,39.8L578.0,43.1L580.5,46.1L578.8,47.4L580.4,51.2L582.9,51.9L584.0,50.1L586.4,50.1L592.2,52.8L591.7,57.8L593.8,61.9L592.9,64.1L596.1,66.7L592.9,68.9L590.2,66.8L586.2,66.3L579.1,69.1L577.8,68.5L579.7,66.3L574.3,65.8L568.4,69.0L566.9,71.5L562.3,72.3L557.3,75.8L555.2,76.0L552.6,71.0L554.5,60.2L550.6,59.8L551.7,55.6L547.0,52.7L543.7,53.5L541.4,57.3L537.9,59.5L539.2,62.7L537.8,64.8L535.0,63.8L530.2,64.3L528.7,66.2L529.4,69.0L528.0,70.3L523.0,67.5L523.3,68.3L520.4,68.3L513.0,72.9L510.1,70.7L510.6,65.0L514.0,60.0L515.5,59.5L516.8,56.1L513.3,51.8L513.4,48.5L514.6,47.8L513.8,46.0L509.0,45.9L508.7,44.0L505.0,42.9L506.7,38.7L509.3,37.6L518.6,38.6L519.9,34.7L521.8,34.2L521.5,32.9L522.9,34.3L521.6,31.6L524.1,31.5L519.4,30.5L527.6,30.1L526.7,28.8L527.9,28.2L526.6,25.3L527.9,24.9L528.4,22.5L532.6,24.4L539.2,21.2L540.6,19.1L544.9,23.0L540.2,26.5L540.2,27.9L542.0,28.2L543.2,30.1L547.3,29.9Z"},{"id":"indien","name":"Indien","d":"M606.4,418.2L602.8,407.2L598.0,400.1L598.8,399.1L596.4,398.5L592.2,388.0L593.5,387.3L592.0,387.5L590.6,380.7L590.3,377.5L591.1,377.2L588.3,372.3L587.5,369.5L588.5,369.4L587.4,368.7L586.6,365.7L587.5,366.4L583.6,362.3L585.3,361.2L583.8,361.6L581.5,358.5L581.3,355.1L580.0,354.2L582.1,354.7L580.2,353.7L581.0,352.6L579.6,352.9L580.6,350.9L579.4,351.5L578.4,349.9L574.4,339.5L575.3,339.7L575.2,338.5L572.3,326.2L573.2,325.8L570.0,317.4L570.2,316.6L571.5,317.9L571.7,316.8L569.9,315.6L569.8,313.5L571.0,314.2L569.2,311.4L569.3,309.9L570.8,310.8L571.1,309.7L569.7,308.7L571.5,307.1L570.7,307.3L570.6,305.1L568.8,308.5L568.2,308.0L568.4,303.2L571.5,304.4L568.1,302.3L568.0,301.0L569.5,300.3L567.6,300.3L567.8,297.1L567.1,297.5L566.8,296.1L570.3,284.3L569.7,282.9L569.0,283.3L569.6,281.4L568.2,280.8L569.1,280.5L568.7,279.4L566.4,279.7L567.8,278.5L565.8,276.1L567.9,275.2L566.0,275.7L568.8,272.7L569.6,272.8L572.4,271.2L565.6,272.4L565.8,270.0L567.8,268.1L565.5,269.2L565.1,268.4L565.9,265.5L567.9,265.9L569.9,264.5L564.7,265.0L563.9,263.3L563.0,264.6L562.0,264.1L561.0,264.4L562.8,265.0L562.8,267.0L560.4,268.0L559.6,268.9L561.0,269.0L561.2,270.1L559.9,269.4L560.4,270.2L559.2,270.7L561.2,270.7L562.7,272.9L560.4,278.4L549.2,284.2L544.5,284.8L536.6,279.1L523.6,264.2L525.1,261.7L525.1,262.8L526.6,262.6L526.7,264.5L529.9,263.6L530.3,262.2L531.4,263.4L532.8,261.8L533.5,262.6L538.0,260.7L541.8,255.2L541.8,253.6L540.6,254.1L540.5,255.7L537.4,255.1L532.6,258.3L531.1,258.1L522.7,254.7L519.1,251.6L519.7,250.7L518.9,249.5L517.6,249.1L518.3,248.3L517.4,248.5L517.4,246.9L522.2,243.5L516.4,247.3L514.3,247.0L515.8,246.3L514.5,245.1L515.7,242.7L521.1,242.4L521.3,237.6L522.4,238.8L523.2,237.7L535.6,239.7L540.8,236.6L542.5,236.4L542.5,238.3L544.7,238.9L548.5,236.5L547.0,234.3L548.3,233.0L543.5,223.6L543.5,220.0L539.0,219.7L536.9,216.7L537.8,208.8L530.1,206.1L530.2,202.0L539.9,189.4L542.2,189.4L544.2,193.0L545.6,193.5L557.8,190.1L558.2,187.8L561.0,185.0L563.4,179.6L570.1,175.9L575.2,164.4L581.9,161.0L580.8,158.6L586.2,151.8L590.2,149.3L588.4,148.1L589.7,144.4L588.2,141.1L588.8,139.8L592.2,137.0L597.6,135.3L598.4,133.9L594.5,131.2L590.6,131.1L590.5,126.4L586.6,127.3L586.2,124.3L582.4,121.5L584.4,117.8L582.2,114.5L585.7,111.6L581.5,110.8L582.4,108.3L580.0,106.0L581.9,102.5L586.6,101.0L601.8,104.6L606.1,102.3L611.7,101.4L611.7,418.4L606.4,418.2Z"},{"id":"aethiopien","name":"Äthiopien","d":"M119.7,418.0L123.2,413.4L125.3,416.0L126.3,415.4L127.7,413.1L129.0,401.2L131.9,398.5L136.2,390.2L141.1,389.6L141.4,385.3L144.4,377.9L145.9,369.2L148.5,368.3L152.2,369.0L152.9,367.2L154.9,366.7L157.9,371.3L161.8,361.2L163.2,363.2L165.8,363.8L168.1,367.2L173.2,366.2L174.9,364.1L177.2,366.9L180.8,365.2L185.2,367.1L187.6,366.6L196.1,371.3L200.3,377.7L206.4,382.5L209.1,387.4L211.9,389.2L214.1,392.7L207.3,402.7L206.9,411.9L209.0,412.8L216.9,410.7L220.5,411.9L217.2,416.7L218.1,418.4L119.7,418.0Z"},{"id":"dschibuti","name":"Dschibuti","d":"M224.2,405.5L219.9,412.2L216.9,410.7L209.0,412.8L206.9,411.9L207.3,402.7L214.1,392.7L215.3,392.1L217.6,394.1L219.8,390.6L222.7,389.6L225.2,392.4L226.0,398.4L218.8,402.3L217.5,404.4L216.1,404.2L215.7,404.5L216.7,405.8L223.1,403.9L224.2,405.5Z"},{"id":"somalia","name":"Somalia","d":"M290.6,418.4L290.6,408.6L306.0,404.2L310.4,399.4L312.2,398.9L318.0,401.0L315.5,407.4L315.6,409.4L316.8,410.1L315.8,418.4L290.6,418.4Z"},{"id":"griechenland","name":"Griechenland","d":"M-11.7,15.3L-8.5,14.4L0.4,13.7L0.6,12.7L2.9,12.2L5.9,12.3L9.0,15.1L10.3,14.4L14.4,16.5L22.8,15.5L25.3,14.0L23.9,10.6L25.8,9.8L30.2,11.6L30.7,14.4L27.0,16.4L27.5,20.1L24.3,23.1L23.9,21.8L17.9,21.3L13.3,19.5L9.3,21.5L5.9,20.1L1.3,23.2L-3.1,22.9L-3.5,23.9L-1.0,25.6L-2.1,26.1L-1.5,27.3L0.1,26.8L4.6,30.7L3.5,31.0L-0.7,27.9L-3.1,28.0L-3.3,29.4L-0.1,31.1L-0.7,33.3L-3.8,29.8L-7.4,29.3L-7.4,30.7L-3.5,33.8L-7.4,33.2L-8.2,29.6L-11.7,28.0L-11.7,15.3ZM-11.6,38.7L-8.5,41.5L-7.6,43.4L-9.3,44.4L-11.0,44.5L-9.1,43.4L-11.4,41.6L-11.6,38.7ZM-11.5,49.0L-10.4,50.5L-7.9,50.4L-7.7,52.3L-5.3,52.1L-3.8,54.2L0.8,56.2L-0.1,57.2L0.7,63.0L-2.6,61.4L-5.2,59.1L-4.9,58.2L-11.7,60.3L-11.7,57.9L-9.0,56.9L-11.7,56.0L-11.5,49.0ZM-11.5,60.8L-9.5,61.3L-9.7,63.9L-7.7,64.9L-8.0,63.8L-7.0,63.6L-7.0,65.2L-5.5,66.2L-8.6,66.7L-9.3,68.0L-10.8,67.3L-10.0,66.4L-11.7,65.7L-11.5,60.8ZM-11.6,72.3L-10.3,74.8L-11.2,76.5L-9.4,79.3L-11.7,78.2L-11.6,72.3ZM26.9,94.2L26.5,96.8L25.0,98.0L8.6,99.0L8.4,96.8L-5.6,94.0L-4.9,90.5L-3.3,91.4L-3.0,89.1L-2.1,91.1L2.1,90.4L0.8,91.6L2.9,91.8L4.0,93.5L8.4,92.5L16.9,94.2L20.6,93.7L20.0,95.7L20.9,96.6L26.9,94.2ZM37.7,91.5L36.5,92.8L35.7,90.4L37.5,87.2L36.8,90.0L37.7,91.5ZM49.2,79.5L47.6,84.3L43.5,86.1L42.9,82.9L45.4,80.5L49.2,79.5ZM36.9,73.3L39.1,73.7L34.0,75.6L36.9,73.3ZM17.9,69.3L18.4,71.7L16.9,73.0L15.6,70.8L17.9,69.3ZM27.3,63.3L26.0,64.4L23.0,65.2L24.2,63.6L27.3,63.3ZM32.7,61.3L35.7,62.7L33.3,63.5L30.1,62.2L32.7,61.3ZM11.1,60.1L11.2,62.9L8.1,59.3L11.1,60.1ZM25.1,51.9L24.6,55.9L23.4,56.8L22.0,56.0L23.2,53.9L21.5,51.3L25.1,51.9ZM7.9,48.3L6.6,48.9L5.1,47.4L5.4,46.2L7.9,48.3ZM6.7,57.4L6.4,59.1L4.3,59.2L2.4,57.7L0.5,53.6L-4.1,53.5L-4.7,51.4L-11.7,46.9L-8.2,45.2L-4.7,48.8L1.8,50.3L2.9,55.9L6.7,57.4ZM30.4,45.2L29.0,44.3L29.7,45.9L25.2,45.5L24.3,44.7L26.6,43.2L24.0,44.6L21.5,42.8L27.5,40.8L30.4,45.2ZM16.8,32.3L15.7,35.5L14.6,33.8L14.1,35.3L12.2,34.8L12.0,32.8L15.0,33.3L16.8,32.3ZM19.8,27.0L18.3,27.5L16.8,26.4L18.4,26.0L19.8,27.0ZM7.5,22.2L9.1,24.7L6.0,24.3L7.5,22.2Z"}],"points":[{"id":"bahrain","name":"Bahrain","x":309.3,"y":215.1}]}};
+</script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const app = $("#app");
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dayKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const dayNum = (d = new Date()) => Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 864e5);
+const CHN = Object.fromEntries(CH.map((c) => [c.k, c.n]));
+
+// ---------- Items ----------
+const ITEMS = {};
+YEARS.forEach(([k, ev, y], i) => ITEMS["y" + i] = { id: "y" + i, t: "y", k, ev, y });
+MC.forEach(([k, q, a, w, e], i) => ITEMS["m" + i] = { id: "m" + i, t: "m", k, q, a, w, e });
+PAIRS.forEach(([k, l, r], i) => ITEMS["p" + i] = { id: "p" + i, t: "p", k, l, r });
+NUMS.forEach(([k, q, v, min, max, u, e], i) => ITEMS["n" + i] = { id: "n" + i, t: "n", k, q, v, min, max, u, e });
+MAPQ.forEach(([map, k, q, ids, e], i) => ITEMS["k" + i] = { id: "k" + i, t: "k", map, k, q, ids, e });
+const ALL = Object.values(ITEMS);
+
+// ---------- Speicher ----------
+const KEY = "nahost-lernapp-v1";
+const fresh = () => ({ v: 1, u: 0, xp: 0, S: {}, days: {}, badges: {}, set: { exam: "", goal: 100, ch: CH.map((c) => c.k) }, st: { sessions: 0, answered: 0, correct: 0, exact: 0, bestCombo: 0, blitz: 0, mapPerfect: 0 } });
+let S = fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+S.set = Object.assign(fresh().set, S.set); S.st = Object.assign(fresh().st, S.st);
+let remote = null, remoteReady = false, saveT = null, writing = false;
+function save() {
+  S.u = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  clearTimeout(saveT); saveT = setTimeout(pushRemote, 1500);
+}
+async function pushRemote() {
+  if (!remote || !remoteReady || writing) return;
+  writing = true;
+  try { await remote.set({ s: JSON.stringify(S), u: S.u }); } catch (e) {}
+  writing = false;
+}
+(async () => {
+  try {
+    if (!window.claude?.use) return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id();
+    if (!id) return;
+    remote = db.doc("data/users/" + id + "/main");
+    const snap = await remote.get();
+    if (snap.exists) {
+      const r = snap.data();
+      if (r && r.u > S.u) { S = Object.assign(fresh(), JSON.parse(r.s)); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!inSession) home(); }
+      remoteReady = true;
+      if (S.u > (r?.u || 0)) pushRemote();
+    } else if (!snap.metadata?.fromCache) { remoteReady = true; if (S.u) pushRemote(); }
+  } catch (e) {}
+})();
+
+// ---------- Lernstand ----------
+const GAP = [0, 1, 2, 4, 7, 14];
+function rec(id, ok) {
+  const s = S.S[id] || { b: 0, d: 0, c: 0, w: 0 };
+  if (ok) { s.b = Math.min(5, s.b + 1); s.c++; } else { s.b = 0; s.w++; }
+  s.d = dayNum() + GAP[s.b];
+  S.S[id] = s; S.st.answered++; if (ok) S.st.correct++;
+}
+const mastery = (id) => Math.min((S.S[id]?.b || 0), 3) / 3;
+const chProg = (k) => { const it = ALL.filter((i) => i.k === k); return it.reduce((a, i) => a + mastery(i.id), 0) / it.length; };
+const totalProg = () => ALL.reduce((a, i) => a + mastery(i.id), 0) / ALL.length;
+const pool = (t) => ALL.filter((i) => (!t || t.includes(i.t)) && S.set.ch.includes(i.k));
+function pickWeighted(list, n) {
+  const today = dayNum();
+  const sc = list.map((i) => { const s = S.S[i.id]; let w = Math.random(); if (!s) w += 1; else { if (s.d <= today) w += 1.5; w += s.w * .3 - s.b * .25; } return [w, i]; });
+  return sc.sort((a, b) => b[0] - a[0]).slice(0, n).map((x) => x[1]);
+}
+
+// ---------- XP, Level, Serie ----------
+const lvlOf = (xp) => { let l = 1; while (xp >= 25 * l * (l + 1)) l++; return l; };
+const lvlBase = (l) => 25 * (l - 1) * l;
+function addXP(n) { if (n <= 0) return; S.xp += n; const k = dayKey(); S.days[k] = (S.days[k] || 0) + n; flyXP(n); }
+function streak() {
+  let n = 0; const d = new Date();
+  if (!S.days[dayKey(d)]) d.setDate(d.getDate() - 1);
+  while (S.days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function flyXP(n) { const e = document.createElement("div"); e.className = "xpfly"; e.textContent = "+" + n + " XP"; document.body.appendChild(e); setTimeout(() => e.remove(), 1000); }
+const buzz = (p) => { try { navigator.vibrate?.(p); } catch (e) {} };
+
+const BADGES = [
+  ["first", "Erste Runde", "1 Runde gespielt", () => S.st.sessions >= 1],
+  ["s3", "Dranbleiber", "3 Tage Serie", () => streak() >= 3],
+  ["s7", "Wochenheld", "7 Tage Serie", () => streak() >= 7],
+  ["c10", "Lauf", "10 richtig in Folge", () => S.st.bestCombo >= 10],
+  ["ex3", "Zeitreisende/r", "3 Jahre exakt", () => S.st.exact >= 3],
+  ["map", "Kartenprofi", "Karte ohne Fehler", () => S.st.mapPerfect >= 1],
+  ["bl15", "Blitzmerker", "15 in der Blitzrunde", () => S.st.blitz >= 15],
+  ["ch80", "Kapitelmeister", "1 Kapitel zu 80 %", () => CH.some((c) => chProg(c.k) >= .8)],
+  ["xp1k", "Tausender", "1000 XP", () => S.xp >= 1000],
+];
+function checkBadges() { const neu = []; BADGES.forEach(([id, n, , f]) => { if (!S.badges[id] && f()) { S.badges[id] = dayKey(); neu.push(n); } }); return neu; }
+
+// ---------- Icons ----------
+const IC = {
+  quiz: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
+  jahr: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3"/>',
+  zeit: '<path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 6v4M12 14v4M18 6v4"/>',
+  paar: '<path d="M4 6h5M4 12h5M4 18h5M15 6h5M15 12h5M15 18h5"/><path d="M9 6l6 6M9 12l6 6M9 18l6-12"/>',
+  karte: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+  zahl: '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+  cards: '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2"/>',
+  blitz: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+  fehler: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+  flame: '<path d="M12 22c4 0 7-3 7-7 0-5-5-8-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7Z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/>',
+  medal: '<circle cx="12" cy="15" r="6"/><path d="M9 3l3 6 3-6M12 12.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3Z"/>',
+};
+const icon = (n, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+
+const MODES = [
+  ["quiz", "Quiz", "Multiple Choice mit Erklärungen"],
+  ["jahr", "Jahreszahl schätzen", "Wann war das? Je näher, desto mehr XP"],
+  ["zeit", "Zeitstrahl", "Ereignisse in die richtige Reihenfolge"],
+  ["paar", "Zuordnen", "Personen, Begriffe, Jahre verbinden"],
+  ["karte", "Kartenquiz", "Tippe auf das richtige Gebiet"],
+  ["zahl", "Zahlen schätzen", "Prozente, Opfer, Fakten"],
+  ["cards", "Karteikarten", "Wiederholen, was fällig ist"],
+  ["blitz", "Blitzrunde", "60 Sekunden: richtig oder falsch?"],
+];
+
+// ---------- Startseite ----------
+let inSession = false;
+function home() {
+  inSession = false;
+  const l = lvlOf(S.xp), base = lvlBase(l), next = lvlBase(l + 1);
+  const today = S.days[dayKey()] || 0, goal = S.set.goal;
+  const due = ALL.filter((i) => S.set.ch.includes(i.k) && S.S[i.id] && S.S[i.id].d <= dayNum()).length;
+  const wrong = ALL.filter((i) => S.S[i.id]?.w && S.S[i.id].b < 2).length;
+  let cd = "Datum setzen", cdn = "–";
+  if (S.set.exam) { const [y, m, d] = S.set.exam.split("-").map(Number); const n = dayNum(new Date(y, m - 1, d)) - dayNum(); cdn = n >= 0 ? n : "–"; cd = n > 1 ? "Tage bis zur SA" : n === 1 ? "Tag bis zur SA" : n === 0 ? "Heute ist Schulaufgabe!" : "Schulaufgabe vorbei"; }
+  const weak = CH.filter((c) => S.set.ch.includes(c.k)).sort((a, b) => chProg(a.k) - chProg(b.k))[0] || CH[0];
+  const ring = Math.min(1, today / goal);
+  app.innerHTML = `
+  <div class="top">
+    <div class="lvl" aria-label="Level ${l}">${l}<small>Level</small></div>
+    <div class="xpbar"><b>${S.xp} XP</b> <span>· noch ${next - S.xp} bis Level ${l + 1}</span><div class="bar"><i style="width:${((S.xp - base) / (next - base)) * 100}%"></i></div></div>
+    <button class="gear" id="set" aria-label="Einstellungen">${icon("gear")}</button>
+  </div>
+  <div class="chips">
+    <div class="chip" style="color:var(--acc)">${icon("flame").replace("<svg", '<svg width="26" height="26"')}<div><b>${streak()}</b><span style="color:var(--mute)">Tage Serie</span></div></div>
+    <div class="chip"><svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--ok)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${ring * 94.2} 94.2" transform="rotate(-90 18 18)"/></svg><div><b>${today}</b><span>/ ${goal} XP heute</span></div></div>
+    <button class="chip" id="cdbtn" style="text-align:left">${icon("clock").replace("<svg", '<svg width="26" height="26" style="color:var(--brand);flex:none"')}<div><b>${cdn}</b><span>${cd}</span></div></button>
+  </div>
+  <div class="hero">
+    <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2">${IC.karte}</svg>
+    <h1>${today >= goal ? "Tagesziel geschafft!" : "Heute dran: " + esc(weak.n)}</h1>
+    <p>${today >= goal ? "Stark. Eine Extrarunde festigt das Wissen." : `Dein schwächstes Thema (${Math.round(chProg(weak.k) * 100)} %). ${due ? due + " Karten sind fällig." : ""}`}</p>
+    <button class="btn" id="go">Gemischte Runde starten</button>
+  </div>
+  <h2 class="sec">Übungsformen</h2>
+  <div class="modes">${MODES.map(([id, n, d]) => `<button class="mode" data-m="${id}">${icon(id)}<b>${n}</b><span>${d}</span></button>`).join("")}
+    <button class="mode wide" data-m="fehler">${icon("fehler")}<div><b>Fehler wiederholen</b><br><span>${wrong ? wrong + " Fragen, die noch sitzen müssen" : "Noch keine Fehler gesammelt"}</span></div></button>
+  </div>
+  <h2 class="sec">Themen auswählen</h2>
+  <div class="filters">${CH.map((c) => `<button class="f ${S.set.ch.includes(c.k) ? "on" : ""}" data-c="${c.k}" aria-pressed="${S.set.ch.includes(c.k)}">${c.n}</button>`).join("")}</div>
+  <h2 class="sec">Dein Fortschritt · ${Math.round(totalProg() * 100)} %</h2>
+  <div class="prog">${CH.map((c) => { const p = Math.round(chProg(c.k) * 100); return `<div><span>${c.n}</span><b>${p} %</b><div class="bar"><i style="width:${p}%"></i></div></div>`; }).join("")}</div>
+  <h2 class="sec">Abzeichen</h2>
+  <div class="badges">${BADGES.map(([id, n, d]) => `<div class="badge ${S.badges[id] ? "" : "off"}">${icon("medal")}<b>${n}</b>${d}</div>`).join("")}</div>
+  <p class="note">Fragen nach dem Lernzettel Q13 (Stand Dezember 2026). Dein Fortschritt wird auf diesem Gerät gespeichert. <span id="offl"></span></p>`;
+  $("#go").onclick = () => start("mix");
+  $("#set").onclick = settings; $("#cdbtn").onclick = settings;
+  app.querySelectorAll(".mode").forEach((b) => b.onclick = () => start(b.dataset.m));
+  app.querySelectorAll(".f").forEach((b) => b.onclick = () => {
+    const k = b.dataset.c, on = S.set.ch.includes(k);
+    if (on && S.set.ch.length === 1) return;
+    S.set.ch = on ? S.set.ch.filter((x) => x !== k) : [...S.set.ch, k]; save(); home();
+  });
+  window.scrollTo(0, 0);
+}
+
+function settings() {
+  const d = document.createElement("div"); d.className = "sheet";
+  d.innerHTML = `<div role="dialog" aria-label="Einstellungen"><h2 style="font-size:24px">Einstellungen</h2>
+    <label for="exam">Datum der Schulaufgabe</label><input type="date" id="exam" value="${esc(S.set.exam)}">
+    <label for="goal">Tagesziel</label><select id="goal">${[50, 100, 150, 200, 300].map((g) => `<option value="${g}" ${g == S.set.goal ? "selected" : ""}>${g} XP pro Tag</option>`).join("")}</select>
+    <div style="height:18px"></div><button class="btn" id="ok">Fertig</button>
+    <div style="height:28px"></div><button class="btn ghost" id="reset">Fortschritt zurücksetzen</button></div>`;
+  document.body.appendChild(d);
+  const close = () => { d.remove(); home(); };
+  d.onclick = (e) => { if (e.target === d) close(); };
+  d.querySelector("#exam").onchange = (e) => { S.set.exam = e.target.value; save(); };
+  d.querySelector("#goal").onchange = (e) => { S.set.goal = +e.target.value; save(); };
+  d.querySelector("#ok").onclick = close;
+  const r = d.querySelector("#reset");
+  r.onclick = () => {
+    if (r.dataset.c) { const keep = S.set; S = fresh(); S.set = keep; save(); close(); }
+    else { r.dataset.c = 1; r.textContent = "Wirklich alles löschen? Nochmal tippen"; r.style.background = "var(--badbg)"; }
+  };
+}
+
+// ---------- Aufgaben ----------
+function yearOpts(y) { const s = new Set([y]); while (s.size < 4) { const d = [1, 2, 3, 4, 5, 7, 10, 12][Math.floor(Math.random() * 8)] * (Math.random() < .5 ? -1 : 1); if (y + d <= 2026 && y + d > 1860) s.add(y + d); } return shuf([...s]).map(String); }
+function asMC(it) {
+  if (it.t === "m") return { kind: "mc", id: it.id, k: it.k, q: it.q, a: it.a, opts: shuf([it.a, ...it.w]), e: it.e };
+  if (it.t === "y") return { kind: "mc", id: it.id, k: it.k, q: "In welchem Jahr? " + it.ev, a: String(it.y), opts: yearOpts(it.y), e: it.ev + ": " + it.y + "." };
+  if (it.t === "p") {
+    const others = shuf(PAIRS.filter((p) => p[2] !== it.r && p[0] === it.k)).slice(0, 3).map((p) => p[2]);
+    while (others.length < 3) others.push(shuf(PAIRS.filter((p) => p[2] !== it.r && !others.includes(p[2])))[0][2]);
+    return { kind: "mc", id: it.id, k: it.k, q: "Was passt zu: " + it.l + "?", a: it.r, opts: shuf([it.r, ...others]), e: it.l + " – " + it.r + "." };
+  }
+  if (it.t === "n") return { kind: "num", id: it.id, k: it.k, it };
+  if (it.t === "k") return { kind: "map", id: it.id, k: it.k, it };
+}
+function build(mode) {
+  if (mode === "quiz") return pickWeighted(pool(["m", "y", "p"]), 10).map(asMC);
+  if (mode === "jahr") return pickWeighted(pool(["y"]), 8).map((it) => ({ kind: "year", id: it.id, k: it.k, it }));
+  if (mode === "zeit") return Array.from({ length: 4 }, () => ({ kind: "order" }));
+  if (mode === "paar") return Array.from({ length: 4 }, (_, i) => ({ kind: "match", years: i % 2 === 1 }));
+  if (mode === "karte") return pickWeighted(ALL.filter((i) => i.t === "k" && (S.set.ch.includes(i.k))).length >= 6 ? pool(["k"]) : ALL.filter((i) => i.t === "k"), 8).map(asMC);
+  if (mode === "zahl") return pickWeighted(pool(["n"]).length >= 5 ? pool(["n"]) : ALL.filter((i) => i.t === "n"), 6).map(asMC);
+  if (mode === "fehler") { const w = ALL.filter((i) => S.S[i.id]?.w && S.S[i.id].b < 2); return shuf(w).slice(0, 12).map(asMC); }
+  // mix
+  const a = pickWeighted(pool(["m", "p"]), 4).map(asMC), b = pickWeighted(pool(["y"]), 2).map((it) => ({ kind: "year", id: it.id, k: it.k, it }));
+  const c = pickWeighted(ALL.filter((i) => i.t === "k"), 2).map(asMC), d = pickWeighted(ALL.filter((i) => i.t === "n"), 1).map(asMC);
+  return shuf([...a, ...b, ...c, ...d, { kind: "order" }]);
+}
+
+let T, ti, combo, gained, right, mode, mapErr;
+function start(m) {
+  if (m === "cards") return cards();
+  if (m === "blitz") return blitz();
+  mode = m; T = build(m); ti = 0; combo = 0; gained = 0; right = 0; mapErr = 0; inSession = true;
+  if (!T.length) { app.innerHTML = `<div class="res"><h1>Alles erledigt</h1><p>Hier gibt es gerade nichts zu wiederholen.</p><button class="btn" id="back">Zurück</button></div>`; $("#back").onclick = home; return; }
+  next();
+}
+function head() { return `<div class="shead"><button class="x" id="quit" aria-label="Runde beenden">×</button><div class="bar"><i style="width:${(ti / T.length) * 100}%"></i></div><div class="combo">${combo >= 2 ? combo + "×" : ""}</div></div>`; }
+function next() {
+  if (ti >= T.length) return result();
+  const t = T[ti];
+  app.innerHTML = head() + `<div id="task"></div><div id="fbx"></div>`;
+  $("#quit").onclick = home;
+  const box = $("#task");
+  ({ mc: rMC, year: rYear, order: rOrder, match: rMatch, num: rNum, map: rMap })[t.kind](box, t);
+  window.scrollTo(0, 0);
+}
+function feedback(ok, title, text, xp) {
+  if (ok) { combo++; right++; S.st.bestCombo = Math.max(S.st.bestCombo, combo); } else combo = 0;
+  const bonus = ok && combo >= 3 ? 2 : 0;
+  addXP(xp + bonus); gained += xp + bonus; buzz(ok ? 30 : [40, 60, 40]); save();
+  const f = $("#fbx");
+  f.innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><h3>${esc(title)}${bonus ? " · Serie +" + bonus : ""}</h3><p>${esc(text)}</p><button class="btn" id="nx">Weiter</button></div>`;
+  $(".combo").textContent = combo >= 2 ? combo + "×" : "";
+  $("#nx").onclick = () => { ti++; next(); }; $("#nx").focus();
+}
+const praise = () => shuf(["Richtig!", "Stark!", "Genau!", "Sitzt!", "Super!"])[0];
+const kicker = (k) => `<div class="qk">${esc(CHN[k] || "")}</div>`;
+
+function rMC(box, t) {
+  box.innerHTML = kicker(t.k) + `<p class="q">${esc(t.q)}</p><div class="opts">${t.opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  box.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+    const ok = t.opts[b.dataset.i] === t.a;
+    box.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (t.opts[x.dataset.i] === t.a) x.classList.add("ok"); });
+    if (!ok) b.classList.add("bad", "shake"); else b.classList.add("pop");
+    rec(t.id, ok);
+    feedback(ok, ok ? praise() : "Richtig wäre: " + t.a, t.e || "", ok ? 10 : 0);
+  });
+}
+function rYear(box, t) {
+  const it = t.it; let v = 1950;
+  box.innerHTML = kicker(t.k) + `<p class="q">Wann war das?<br><span style="color:var(--brand)">${esc(it.ev)}</span></p>
+    <div class="big" id="yv">${v}</div><input type="range" id="yr" min="1860" max="2026" value="${v}" aria-label="Jahr">
+    <div class="step"><button data-d="-10">−10</button><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="10">+10</button></div>
+    <button class="btn" id="chk">Tippen</button>`;
+  const yr = $("#yr"), yv = $("#yv"), setv = (x) => { v = Math.max(1860, Math.min(2026, x)); yr.value = v; yv.textContent = v; };
+  yr.oninput = () => setv(+yr.value);
+  box.querySelectorAll(".step button").forEach((b) => b.onclick = () => setv(v + +b.dataset.d));
+  $("#chk").onclick = () => {
+    const d = Math.abs(v - it.y), xp = d === 0 ? 20 : d <= 2 ? 15 : d <= 5 ? 10 : d <= 10 ? 5 : 0;
+    if (d === 0) S.st.exact++;
+    $("#chk").disabled = true; yr.disabled = true; box.querySelectorAll(".step button").forEach((b) => b.disabled = true);
+    yv.innerHTML = `${v} <span style="font-size:22px;color:var(--mute)">→</span> <span style="color:var(--ok)">${it.y}</span>`;
+    rec(t.id, d <= 2);
+    feedback(d <= 2, d === 0 ? "Exakt getroffen!" : d <= 2 ? "Fast genau – " + d + " Jahr" + (d > 1 ? "e" : "") + " daneben" : d <= 10 ? d + " Jahre daneben" : "Leider " + d + " Jahre daneben", it.ev + ": " + it.y + ".", xp);
+  };
+}
+function rOrder(box, t) {
+  let src = pool(["y"]); if (src.length < 8) src = ALL.filter((i) => i.t === "y");
+  let ev = [];
+  for (const it of shuf(src)) { if (!ev.some((e) => e.y === it.y)) ev.push(it); if (ev.length === 5) break; }
+  const sorted = ev.slice().sort((a, b) => a.y - b.y);
+  let order = [];
+  const draw = () => {
+    box.innerHTML = `<div class="qk">Zeitstrahl</div><p class="q">Tippe die Ereignisse in zeitlicher Reihenfolge an – das früheste zuerst.</p><div class="ord">${ev.map((e, i) => { const p = order.indexOf(i); return `<button data-i="${i}" class="${p >= 0 ? "sel" : ""}"><i>${p >= 0 ? p + 1 : ""}</i><span>${esc(e.ev)}</span></button>`; }).join("")}</div><div style="height:14px"></div><button class="btn ghost" id="rs" ${order.length ? "" : "disabled"}>Zurücksetzen</button>`;
+    box.querySelectorAll(".ord button").forEach((b) => b.onclick = () => {
+      const i = +b.dataset.i; if (order.includes(i)) return; order.push(i);
+      if (order.length < 5) return draw();
+      draw(); check();
+    });
+    $("#rs").onclick = () => { order = []; draw(); };
+  };
+  const check = () => {
+    let n = 0;
+    box.querySelectorAll(".ord button").forEach((b) => {
+      const i = +b.dataset.i, pos = order.indexOf(i), ok = sorted[pos] === ev[i]; if (ok) n++;
+      b.disabled = true; b.classList.add(ok ? "ok" : "bad");
+      b.querySelector("span").innerHTML = `${esc(ev[i].ev)}<small>${ev[i].y} · richtig wäre Platz ${sorted.indexOf(ev[i]) + 1}</small>`;
+      rec(ev[i].id, ok);
+    });
+    $("#rs").remove();
+    feedback(n === 5, n === 5 ? "Perfekte Reihenfolge!" : n + " von 5 an der richtigen Stelle", "Richtig: " + sorted.map((e) => e.y).join(" → "), n * 4);
+  };
+  draw();
+}
+function rMatch(box, t) {
+  let L, R, ids;
+  if (t.years) {
+    const src = shuf(pool(["y"]).length >= 8 ? pool(["y"]) : ALL.filter((i) => i.t === "y")); const ch = [];
+    for (const it of src) { if (!ch.some((e) => e.y === it.y)) ch.push(it); if (ch.length === 4) break; }
+    L = ch.map((e) => e.ev); R = ch.map((e) => String(e.y)); ids = ch.map((e) => e.id);
+  } else {
+    let src = pool(["p"]); if (src.length < 4) src = ALL.filter((i) => i.t === "p");
+    const ch = pickWeighted(src, 4); L = ch.map((p) => p.l); R = ch.map((p) => p.r); ids = ch.map((p) => p.id);
+  }
+  const rOrd = shuf([0, 1, 2, 3]), lOrd = shuf([0, 1, 2, 3]); let sel = null, done = 0, miss = 0; const bad = new Set();
+  box.innerHTML = `<div class="qk">Zuordnen</div><p class="q">${t.years ? "Welches Jahr gehört zu welchem Ereignis?" : "Was gehört zusammen?"}</p>
+    <div class="match"><div>${lOrd.map((i) => `<button data-l="${i}">${esc(L[i])}</button>`).join("")}</div><div>${rOrd.map((i) => `<button data-r="${i}">${esc(R[i])}</button>`).join("")}</div></div>`;
+  box.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => { if (b.classList.contains("done")) return; box.querySelectorAll("[data-l]").forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); sel = +b.dataset.l; });
+  box.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => {
+    if (sel === null || b.classList.contains("done")) return;
+    const r = +b.dataset.r, lb = box.querySelector(`[data-l="${sel}"]`);
+    if (r === sel) { [b, lb].forEach((x) => { x.classList.remove("sel"); x.classList.add("done"); x.disabled = true; }); rec(ids[r], !bad.has(r)); done++; buzz(20); sel = null;
+      if (done === 4) feedback(miss === 0, miss === 0 ? "Alles fehlerfrei!" : "Geschafft mit " + miss + " Fehler" + (miss > 1 ? "n" : ""), L.map((l, i) => l + " – " + R[i]).join(" · "), Math.max(4, 20 - miss * 5));
+    } else { miss++; bad.add(sel); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 300); buzz(60); }
+  });
+}
+function rNum(box, t) {
+  const it = t.it, step = (it.max - it.min) >= 1000 ? 50 : (it.max - it.min) >= 200 ? 5 : 1; let v = Math.round((it.min + it.max) / 2 / step) * step;
+  box.innerHTML = kicker(t.k) + `<p class="q">${esc(it.q)}</p><div class="big" id="nv">${v.toLocaleString("de-DE")} <span style="font-size:22px">${esc(it.u)}</span></div>
+    <input type="range" id="nr" min="${it.min}" max="${it.max}" step="${step}" value="${v}" aria-label="Schätzung">
+    <div class="step"><button data-d="-1">−</button><button data-d="1">+</button></div><button class="btn" id="chk">Schätzen</button>`;
+  const nr = $("#nr"), nv = $("#nv"), setv = (x) => { v = Math.max(it.min, Math.min(it.max, x)); nr.value = v; nv.innerHTML = `${v.toLocaleString("de-DE")} <span style="font-size:22px">${esc(it.u)}</span>`; };
+  nr.oninput = () => setv(+nr.value);
+  box.querySelectorAll(".step button").forEach((b) => b.onclick = () => setv(v + step * b.dataset.d));
+  $("#chk").onclick = () => {
+    const rel = Math.abs(v - it.v) / (it.max - it.min), xp = rel <= .03 ? 20 : rel <= .08 ? 12 : rel <= .15 ? 6 : 0;
+    $("#chk").disabled = true; nr.disabled = true; box.querySelectorAll(".step button").forEach((b) => b.disabled = true);
+    nv.innerHTML = `${v.toLocaleString("de-DE")} → <span style="color:var(--ok)">${it.v.toLocaleString("de-DE")}</span> <span style="font-size:22px">${esc(it.u)}</span>`;
+    rec(t.id, rel <= .08);
+    feedback(rel <= .08, rel <= .03 ? "Volltreffer!" : rel <= .08 ? "Sehr nah dran!" : rel <= .15 ? "Knapp daneben" : "Daneben", it.e, xp);
+  };
+}
+function rMap(box, t) {
+  const it = t.it, M = MAPS[it.map];
+  const small = ["gaza", "golan", "libanon", "kuwait", "katar", "bahrain", "vae", "israel", "westjordanland", "zypern", "dschibuti"];
+  const lbl = it.map === "B" ? [["Mittelmeer", 30, 128], ["Rotes Meer", 150, 235], ["Pers. Golf", 300, 172], ["Arab. Meer", 440, 335]] : [["Mittelmeer", 60, 150]];
+  box.innerHTML = kicker(t.k) + `<p class="q" style="font-size:20px">${esc(it.q)}</p>
+   <div class="mapbox"><svg viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Karte">
+   ${M.regions.map((r) => `<path class="r" data-id="${r.id}" d="${r.d}"><title>${esc(r.name)}</title></path>`).join("")}
+   ${M.regions.filter((r) => small.includes(r.id)).map((r) => `<path class="hit" data-id="${r.id}" d="${r.d}"/>`).join("")}
+   ${lbl.map(([n, x, y]) => `<text x="${x}" y="${y}">${n}</text>`).join("")}
+   ${(M.points || []).filter((p) => it.map === "A").map((p) => `<circle data-id="${p.id}" cx="${p.x}" cy="${p.y}" r="5"/><circle class="hit" data-id="${p.id}" cx="${p.x}" cy="${p.y}" r="14"/>`).join("")}
+   </svg></div><p class="note" style="margin-top:8px">${it.map === "A" ? "Punkte sind Städte. Kleine Gebiete haben einen großzügigen Tippbereich." : "Kleine Staaten haben einen großzügigen Tippbereich."}</p>`;
+  const svg = box.querySelector("svg"); let done = false;
+  svg.onclick = (e) => {
+    const id = e.target.dataset?.id; if (!id || done) return; done = true;
+    const ok = it.ids.includes(id), name = (M.regions.find((r) => r.id === id) || (M.points || []).find((p) => p.id === id)).name;
+    svg.querySelectorAll(`.r[data-id="${id}"],circle:not(.hit)[data-id="${id}"]`).forEach((x) => x.classList.add(ok ? "ok" : "bad"));
+    if (!ok) { mapErr++; it.ids.forEach((c) => svg.querySelectorAll(`.r[data-id="${c}"],circle:not(.hit)[data-id="${c}"]`).forEach((x) => x.classList.add("show"))); }
+    const right = it.ids.map((c) => (M.regions.find((r) => r.id === c) || M.points.find((p) => p.id === c)).name).join(" / ");
+    rec(t.id, ok);
+    feedback(ok, ok ? praise() + " " + name : "Du hast " + name + " getippt", ok ? it.e : "Gesucht war: " + right + ". " + it.e, ok ? 10 : 0);
+  };
+}
+function result() {
+  inSession = false; S.st.sessions++;
+  if (mode === "karte" && mapErr === 0 && T.length >= 6) S.st.mapPerfect++;
+  const neu = checkBadges(); save();
+  const pct = Math.round((right / T.length) * 100);
+  app.innerHTML = `<div class="res"><h1>${pct >= 80 ? "Hervorragend!" : pct >= 50 ? "Gut gemacht!" : "Dranbleiben!"}</h1><p>${pct >= 80 ? "Das sitzt richtig gut." : "Wiederholung macht den Meister – die Fehler kommen bald wieder."}</p>
+    <div class="stats3"><div><b>${right}/${T.length}</b>richtig</div><div><b>+${gained}</b>XP</div><div><b>${streak()}</b>Tage Serie</div></div>
+    ${neu.length ? `<div class="hero" style="text-align:left"><h1 style="font-size:24px">Neues Abzeichen!</h1><p>${neu.map(esc).join(", ")}</p></div>` : ""}
+    <button class="btn" id="again">Noch eine Runde</button><div style="height:12px"></div><button class="btn ghost" id="back">Zur Übersicht</button></div>`;
+  $("#again").onclick = () => start(mode); $("#back").onclick = home;
+}
+
+// ---------- Karteikarten ----------
+function cards() {
+  inSession = true;
+  const today = dayNum();
+  let list = pool(["m", "y", "p"]).filter((i) => S.S[i.id] && S.S[i.id].d <= today);
+  const extra = pickWeighted(pool(["m", "y", "p"]).filter((i) => !S.S[i.id]), Math.max(0, 15 - list.length));
+  list = shuf(list).slice(0, 20).concat(extra).slice(0, 20);
+  let i = 0, known = 0;
+  const face = (it) => it.t === "m" ? [it.q, it.a, it.e] : it.t === "y" ? [it.ev, String(it.y), "Jahreszahl"] : [it.l, it.r, "Zuordnung"];
+  const draw = () => {
+    if (i >= list.length) { S.st.sessions++; const neu = checkBadges(); save();
+      app.innerHTML = `<div class="res"><h1>Stapel geschafft!</h1><p>${known} von ${list.length} gewusst. Was du nicht wusstest, kommt morgen wieder.</p>${neu.length ? `<p><b>Neues Abzeichen:</b> ${neu.map(esc).join(", ")}</p>` : ""}<div style="height:16px"></div><button class="btn" id="back">Zur Übersicht</button></div>`; $("#back").onclick = home; return; }
+    const it = list[i], [f, b, n] = face(it);
+    app.innerHTML = `<div class="shead"><button class="x" id="quit" aria-label="Beenden">×</button><div class="bar"><i style="width:${(i / list.length) * 100}%"></i></div><div class="combo">${i + 1}/${list.length}</div></div>
+      ${kicker(it.k)}<div class="card" id="cd"><div class="in"><div class="fa"><b>${esc(f)}</b><small>Tippen zum Umdrehen</small></div><div class="fa b"><b>${esc(b)}</b><small>${esc(n)}</small></div></div></div>
+      <div id="act"><button class="btn" id="flip">Umdrehen</button></div>`;
+    $("#quit").onclick = home;
+    const flip = () => { $("#cd").classList.add("flip"); $("#act").innerHTML = `<div class="row2"><button class="btn ghost" id="no">Nochmal</button><button class="btn" id="yes">Gewusst</button></div>`;
+      $("#no").onclick = () => { rec(it.id, false); save(); i++; draw(); };
+      $("#yes").onclick = () => { rec(it.id, true); known++; addXP(5); save(); i++; draw(); }; };
+    $("#cd").onclick = flip; $("#flip").onclick = flip;
+  };
+  if (!list.length) { app.innerHTML = `<div class="res"><h1>Nichts fällig</h1><p>Alle Karten sind wiederholt. Komm morgen wieder!</p><button class="btn" id="back">Zurück</button></div>`; $("#back").onclick = home; return; }
+  draw();
+}
+
+// ---------- Blitzrunde ----------
+function blitz() {
+  inSession = true;
+  let src = pool(["y"]); if (src.length < 10) src = ALL.filter((i) => i.t === "y");
+  let n = 0, wrong = 0, left = 60, cur, timer, xp = 0;
+  const nextQ = () => { const it = shuf(src)[0]; const tr = Math.random() < .5; const y = tr ? it.y : it.y + [1, 2, 3, 5, 10][Math.floor(Math.random() * 5)] * (Math.random() < .5 ? -1 : 1); cur = { it, tr, y }; };
+  const draw = () => {
+    app.innerHTML = `<div class="shead"><button class="x" id="quit" aria-label="Beenden">×</button><div class="bar"><i style="width:${(left / 60) * 100}%;background:var(--acc)"></i></div><div class="combo">${n}</div></div>
+      <div class="timer">${left}</div><div class="qk">Richtig oder falsch?</div><p class="q">${esc(cur.it.ev)}: <span style="color:var(--brand)">${cur.y}</span></p>
+      <div class="row2"><button class="btn ghost" id="f" style="font-size:20px">Falsch</button><button class="btn" id="t" style="font-size:20px">Richtig</button></div>
+      <p class="note">Jede richtige Antwort: +3 XP</p>`;
+    $("#quit").onclick = () => { clearInterval(timer); home(); };
+    $("#t").onclick = () => ans(true); $("#f").onclick = () => ans(false);
+  };
+  const ans = (v) => { const ok = v === cur.tr; if (ok) { n++; xp += 3; buzz(15); } else { wrong++; buzz([40, 40]); } nextQ(); draw(); if (!ok) $(".q").classList.add("shake"); };
+  nextQ(); draw();
+  timer = setInterval(() => { left--; if (left <= 0) { clearInterval(timer); end(); } else { const t = $(".timer"); if (t) t.textContent = left; const b = $(".shead .bar i"); if (b) b.style.width = (left / 60) * 100 + "%"; } }, 1000);
+  const end = () => { inSession = false; S.st.sessions++; S.st.blitz = Math.max(S.st.blitz, n); addXP(xp); const neu = checkBadges(); save();
+    app.innerHTML = `<div class="res"><h1>Zeit um!</h1><div class="stats3"><div><b>${n}</b>richtig</div><div><b>${wrong}</b>falsch</div><div><b>${S.st.blitz}</b>Rekord</div></div>${neu.length ? `<p><b>Neues Abzeichen:</b> ${neu.map(esc).join(", ")}</p>` : ""}<button class="btn" id="again">Nochmal</button><div style="height:12px"></div><button class="btn ghost" id="back">Zur Übersicht</button></div>`;
+    $("#again").onclick = blitz; $("#back").onclick = home; };
+}
+
+checkBadges();
+home();
+const offl = () => { const e = document.getElementById("offl"); if (e && navigator.serviceWorker?.controller) e.textContent = "Offline bereit – die App funktioniert jetzt auch ohne Internet."; };
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(offl).catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", offl);
+  const ho = home; home = function () { ho(); offl(); };
+}
+}
+</script>
+</body>
+</html>
